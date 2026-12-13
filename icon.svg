@@ -1,25 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PairDesk">
-  <defs>
-    <linearGradient id="g1" x1="72" y1="74" x2="430" y2="440" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#60A5FA"/>
-      <stop offset=".52" stop-color="#38BDF8"/>
-      <stop offset="1" stop-color="#2DD4BF"/>
-    </linearGradient>
-    <linearGradient id="g2" x1="330" y1="115" x2="142" y2="394" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#A78BFA"/>
-      <stop offset="1" stop-color="#6366F1"/>
-    </linearGradient>
-    <filter id="shadow" x="36" y="32" width="440" height="450" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="17"/>
-    </filter>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="#101827"/>
-  <circle cx="258" cy="255" r="154" fill="#0B1220" opacity=".55"/>
-  <g filter="url(#shadow)" opacity=".38"><path d="M132 154c0-25 20-45 45-45h104c25 0 45 20 45 45v45h-77c-16 0-29 13-29 29v74h-43c-25 0-45-20-45-45V154Z" fill="#38BDF8"/><path d="M380 358c0 25-20 45-45 45H231c-25 0-45-20-45-45v-45h77c16 0 29-13 29-29v-74h43c25 0 45 20 45 45v148Z" fill="#8B5CF6"/></g>
-  <path d="M116 149c0-25 20-45 45-45h111c25 0 45 20 45 45v51h-82c-17 0-31 14-31 31v82h-43c-25 0-45-20-45-45V149Z" fill="url(#g1)"/>
-  <path d="M396 363c0 25-20 45-45 45H240c-25 0-45-20-45-45v-51h82c17 0 31-14 31-31v-82h43c25 0 45 20 45 45v164Z" fill="url(#g2)"/>
-  <path d="M204 256h104" stroke="#EAF7FF" stroke-width="26" stroke-linecap="round"/>
-  <circle cx="204" cy="256" r="13" fill="#EAF7FF"/>
-  <circle cx="308" cy="256" r="13" fill="#EAF7FF"/>
-  <path d="M256 174v164" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="دکتر خسته">
+ <defs><linearGradient id="bg" x1="58" y1="52" x2="454" y2="465" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="line" x1="147" y1="156" x2="372" y2="357" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDFBFF"/></linearGradient></defs>
+ <rect width="512" height="512" rx="116" fill="#101827"/>
+ <rect x="54" y="54" width="404" height="404" rx="112" fill="url(#bg)"/>
+ <path d="M153 174h104a62 62 0 0 1 0 124h-39v67M359 338h-38a62 62 0 0 1-62-62v-33" fill="none" stroke="url(#line)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="153" cy="174" r="24" fill="#fff"/><circle cx="359" cy="338" r="24" fill="#fff"/>
+ <circle cx="256" cy="256" r="13" fill="#DDFBFF"/>
 </svg>
