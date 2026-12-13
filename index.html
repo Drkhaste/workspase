@@ -668,6 +668,13 @@ const PREFK=new Set(['dw_theme','dw_acc','dw_fu','dw_fr','dw_mode','dw_dir']),SP
 const ptime=s=>{try{return JSON.parse(s).t||0}catch(e){return 0}};
 const syncRecordTime=s=>{try{const o=JSON.parse(s);return Number(o.updatedAt||o.t||0)}catch(e){return 0}};
 const WORKSPACE_TASKS_PATH='.sys/workspace/tasks.json';
+// Bundled onboarding/sample files are local-only. If an earlier build uploaded
+// an unchanged copy, pull() recognizes it and queues a precise remote deletion.
+const DEFAULT_SAMPLE_FILES={
+ 'به‌خانه خوش آمدید.md':'# خوش آمدید\n\nاین یک فضای کار مشترک برای همکاری دو نفر روی توسعهٔ نرم‌افزار است.\n\n- روی آیکون‌ها دابل‌کلیک کنید\n- راست‌کلیک (یا نگه‌داشتن انگشت) منو را باز می‌کند\n- هر چیزی که حذف شود به **سطل زباله** می‌رود\n',
+ 'نمونه/یادداشت اول.md':'## یادداشت نمونه\n\n> هر فایل مارک‌داون است.\n\n`کد` و **متن پررنگ** هم کار می‌کند.'
+};
+const isDefaultSample=(path,fileOrText)=>Object.prototype.hasOwnProperty.call(DEFAULT_SAMPLE_FILES,path)&&String(typeof fileOrText==='string'?fileOrText:fileOrText?.c||'')===DEFAULT_SAMPLE_FILES[path];
 function mergeWorkspaceTasks(localText,remoteText){
  try{
   const a=JSON.parse(localText),b=JSON.parse(remoteText);
@@ -681,7 +688,7 @@ function mergeWorkspaceTasks(localText,remoteText){
   const deleted=new Map();
   for(const d of [...(a.deleted||[]),...(b.deleted||[])])if(d&&d.id)deleted.set(d.id,Math.max(deleted.get(d.id)||0,Number(d.deletedAt)||0));
   const kept=[...tasks.values()].filter(t=>(deleted.get(t.id)||0)<Number(t.updatedAt||0));
-  kept.sort((x,y)=>Number(!!y.pinned)-Number(!!x.pinned)||Number(y.updatedAt||0)-Number(x.updatedAt||0));
+  kept.sort((x,y)=>Number(y.updatedAt||0)-Number(x.updatedAt||0));
   const tabs=new Map();
   for(const t of [...(a.tabs||[]),...(b.tabs||[])]){
    if(!t||!t.id)continue;
@@ -704,12 +711,14 @@ const TR='.trash/';
 
 // ===== حالت برنامه (محلی‌اول؛ هر تغییر فوراً روی دستگاه ذخیره می‌شود) =====
 let D=ls('dw2');
-if(!D){const o=ls('dw_files');D={files:{},tomb:{}};if(o)for(const p in o)D.files[p]={c:o[p].c,sha:o[p].sha||'',d:!o[p].sha};
- else{D.files={'به‌خانه خوش آمدید.md':{c:'# خوش آمدید\n\nاین یک فضای کار مشترک برای همکاری دو نفر روی توسعهٔ نرم‌افزار است.\n\n- روی آیکون‌ها دابل‌کلیک کنید\n- راست‌کلیک (یا نگه‌داشتن انگشت) منو را باز می‌کند\n- هر چیزی که حذف شود به **سطل زباله** می‌رود\n',sha:'',d:true},'نمونه/یادداشت اول.md':{c:'## یادداشت نمونه\n\n> هر فایل مارک‌داون است.\n\n`کد` و **متن پررنگ** هم کار می‌کند.',sha:'',d:true}}}}
+if(!D){const o=ls('dw_files');D={files:{},tomb:{}};if(o)for(const p in o)D.files[p]={c:o[p].c,sha:o[p].sha||'',d:!o[p].sha&&!isDefaultSample(p,o[p])};
+ else{D.files={'به‌خانه خوش آمدید.md':{c:DEFAULT_SAMPLE_FILES['به‌خانه خوش آمدید.md'],sha:'',d:false},'نمونه/یادداشت اول.md':{c:DEFAULT_SAMPLE_FILES['نمونه/یادداشت اول.md'],sha:'',d:false}}}}
+// Repair v5-v7 local stores: unchanged bundled examples are never upload candidates.
+for(const [path,content] of Object.entries(DEFAULT_SAMPLE_FILES)){const f=D.files?.[path];if(f&&f.c===content)f.d=false}
 const savedCfg=ls('dw_cfg')||{};
 const S={files:D.files,tomb:D.tomb||{},cfg:{...DEFAULTS,...savedCfg,repo:DEFAULTS.repo,branch:String(savedCfg.branch||DEFAULTS.branch),dir:DEFAULTS.dir,token:String(savedCfg.token||'')},lock:false,err:false,typing:0};
 function persist(){if(!ls('dw2',{files:S.files,tomb:S.tomb}))toast('حافظه دستگاه پر است! از تنظیمات پشتیبان بگیرید',null,null,6000);status()}
-const pending=()=>Object.values(S.files).filter(f=>f.d).length+Object.keys(S.tomb).length;
+const pending=()=>Object.entries(S.files).filter(([p,f])=>f?.d&&!isDefaultSample(p,f)).length+Object.keys(S.tomb).length;
 const on=()=>!!S.cfg.repo&&!!S.cfg.token;
 function status(){const n=pending();let c='',t;if(!on()){t=n?'فقط محلی':'محلی (بدون گیت‌هاب)'}else if(S.lock){c='busy';t='در حال همگام‌سازی…'}else if(S.err){c='err';t='خطا — دوباره تلاش می‌شود'}else if(n){c='busy';t=n+' تغییر در انتظار ارسال'}else{c='ok';t='همگام با گیت‌هاب'}
  const d=$('#dot');if(d)d.className=c;document.querySelectorAll('.syb').forEach(e=>{e.dataset.s=c;e.title=t});const si=$('[data-app=st]');if(si)si.title=t}
@@ -772,15 +781,17 @@ const pre=()=>S.cfg.dir?S.cfg.dir+'/':'';
 const isText=p=>!/\.(png|jpe?g|gif|webp|ico|bmp|avif|pdf|zip|gz|7z|rar|tar|woff2?|ttf|otf|eot|mp[34]|mov|avi|webm|exe|dll|bin|so|dylib|class|jar|apk|psd)$/i.test(p);
 async function pull(){const t=await gh(`git/trees/${S.cfg.branch}?recursive=1`);const P=pre(),rem={};
  t.tree.forEach(x=>{if(x.type==='blob'&&x.path.startsWith(P)&&isText(x.path)&&(x.size||0)<900000)rem[x.path.slice(P.length)]=x.sha});
- const need=[];for(const r in rem){const L=S.files[r];if(S.tomb[r]&&S.tomb[r]===rem[r])continue;if(!L||L.sha!==rem[r])need.push(r)}
+ const need=[];for(const r in rem){const L=S.files[r];if(S.tomb[r]&&S.tomb[r]===rem[r])continue;if(!L||L.sha!==rem[r]||Object.prototype.hasOwnProperty.call(DEFAULT_SAMPLE_FILES,r))need.push(r)}
  const got={};await Promise.all(need.map(async r=>{got[r]=dec((await gh('git/blobs/'+rem[r])).content)}));
  let conf=0;
- for(const r in rem){if(S.tomb[r]){if(S.tomb[r]===rem[r])continue;delete S.tomb[r]}const L=S.files[r];
+ for(const r in rem){
+  if(isDefaultSample(r,got[r])){S.tomb[r]=rem[r];delete S.files[r];continue}
+  if(S.tomb[r]){if(S.tomb[r]===rem[r])continue;delete S.tomb[r]}const L=S.files[r];
   if(!L)S.files[r]={c:got[r],sha:rem[r],d:false};
   else if(L.sha!==rem[r]){if(!L.d){L.c=got[r];L.sha=rem[r]}else if(got[r]===L.c){L.sha=rem[r];L.d=false}else if(r===QN_INDEX){const merged=mergeQuickNotesIndex(L.c,got[r]);L.sha=rem[r];if(merged){L.c=merged;L.d=merged!==got[r]}else if(syncRecordTime(got[r])>syncRecordTime(L.c)){L.c=got[r];L.d=false}}else if(r===WORKSPACE_TASKS_PATH){const merged=mergeWorkspaceTasks(L.c,got[r]);L.sha=rem[r];if(merged){L.c=merged;L.d=merged!==got[r]}else if(syncRecordTime(got[r])>syncRecordTime(L.c)){L.c=got[r];L.d=false}}else if(r===SP||r.startsWith('.sys/wallpapers/')||r.startsWith('.sys/quick-notes/')||r.startsWith('.hl/')){const rt=syncRecordTime(got[r]),lt=syncRecordTime(L.c);L.sha=rem[r];if(rt>lt){L.c=got[r];L.d=false}}else{let cp=r.replace(/(\.\w+)?$/,m=>' (نسخه دیگر)'+m);while(S.files[cp])cp=cp.replace(/(\.\w+)?$/,m=>'+'+m);S.files[cp]={c:got[r],sha:'',d:true};L.sha=rem[r];conf++}}}
  if(!t.truncated)for(const p in S.files){const L=S.files[p];if(!(p in rem)&&L.sha){if(L.d)L.sha='';else delete S.files[p]}}
  await migrateStructuredData();persist();ls('dw_conn',connKey());pullPrefs();applyWallpaper();renderAll();if(conf)toast(conf+' فایل هم‌زمان ویرایش شده بود؛ هر دو نسخه نگه داشته شد',null,null,5000)}
-async function flush(){for(const p of Object.keys(S.files)){const f=S.files[p];if(!f||!f.d)continue;const c0=f.c;
+async function flush(){for(const p of Object.keys(S.files)){const f=S.files[p];if(!f||!f.d||isDefaultSample(p,f))continue;const c0=f.c;
   try{const r=await gh('contents/'+rurl(p),'PUT',{message:'update '+p,content:enc(c0),branch:S.cfg.branch,sha:f.sha||undefined});f.sha=r.content.sha;if(f.c===c0)f.d=false;persist()}
   catch(e){if(e.status===409||e.status===422){e.conflict=true}throw e}}
  for(const p of Object.keys(S.tomb)){try{await gh('contents/'+rurl(p),'DELETE',{message:'delete '+p,sha:S.tomb[p],branch:S.cfg.branch});delete S.tomb[p]}catch(e){if(e.status===404||e.status===422||e.status===409)delete S.tomb[p];else throw e}persist()}}
