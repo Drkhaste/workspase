@@ -1,7 +1,7 @@
 {
   "name": "دکتر خسته",
   "short_name": "دکتر خسته",
-  "description": "فضای کار مشترک با تسک‌منیجر، تقویم شمسی، یادداشت سریع و مدیریت فایل",
+  "description": "فضای کار مشترک با تسک‌منیجر، تب‌های دسته‌بندی تسک، پین‌کردن کارها، تقویم شمسی و مدیریت فایل",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
@@ -11,8 +11,8 @@
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#101827",
-  "theme_color": "#101827",
+  "background_color": "#111a35",
+  "theme_color": "#111a35",
   "categories": [
     "productivity",
     "developer",
