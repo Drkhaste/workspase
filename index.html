@@ -13,6 +13,7 @@
 :root{--bg:#fff;--bg2:#f4f4f5;--hdr:#fff;--bd:#e4e4e7;--tx:#18181b;--tx2:#71717a;--ac:#2563eb;--acbg:#eaf0ff;--red:#dc2626;--desk:#eef0f4;--sh:0 8px 30px rgba(0,0,0,.14),0 0 0 1px var(--bd)}
 @media(prefers-color-scheme:dark){:root{--bg:#17171a;--bg2:#202024;--hdr:#17171a;--bd:#2b2b31;--tx:#f4f4f5;--tx2:#9a9aa3;--ac:#6ea8fe;--acbg:#1d2a44;--red:#f87171;--desk:#0e0e10;--sh:0 8px 30px rgba(0,0,0,.5),0 0 0 1px var(--bd)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;font:14px/1.6 var(--font);color:var(--tx);background:var(--desk);user-select:none;-webkit-user-select:none}
 #desk{position:fixed;inset:0;background:var(--desk)}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -231,12 +232,12 @@ button,.di{touch-action:manipulation}
 .tm-empty{min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--tx2);text-align:center;padding:24px}.tm-empty>.ic{width:36px;height:36px;opacity:.5}.tm-empty b{color:var(--tx);font-size:14px}.tm-empty span{font-size:11.5px}.tm-empty.compact{min-height:72px}
 .tm-calendar-bar{max-width:850px;margin:0 auto 12px;display:flex;align-items:center;gap:8px}.tm-calendar-bar b{font-size:17px;min-width:150px;text-align:center}.tm-calendar-bar button{height:34px;min-width:34px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}.tm-calendar-bar button:hover{background:var(--bg2)}.tm-calendar-bar .tm-today{margin-inline-start:auto;padding:0 12px;color:var(--ac)}
 .tm-calendar-grid{max-width:850px;margin:0 auto;border:1px solid var(--bd);border-radius:13px;overflow:hidden}.tm-weekdays,.tm-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.tm-weekdays{background:var(--bg2);border-bottom:1px solid var(--bd)}.tm-weekdays span{text-align:center;padding:9px 2px;color:var(--tx2);font-size:11px}.tm-day{height:76px;border:0;border-inline-end:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:8px;gap:5px;font:inherit;cursor:pointer;position:relative}.tm-day:nth-child(7n){border-inline-end:0}.tm-day:nth-last-child(-n+7){border-bottom:0}.tm-day>span{font-size:12px}.tm-day i{font-style:normal;font-size:9px;line-height:16px;min-width:17px;text-align:center;padding:0 4px;border-radius:8px;background:var(--acbg);color:var(--ac)}.tm-day.muted{color:var(--tx2);opacity:.52}.tm-day.selected{background:var(--acbg);box-shadow:inset 0 0 0 2px var(--ac)}.tm-day.today>span{font-weight:800;color:var(--ac)}.tm-day-agenda{max-width:850px;margin:16px auto 0}.tm-agenda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.tm-agenda-head>div{display:flex;flex-direction:column;gap:2px}.tm-agenda-head small{color:var(--tx2);font-size:11px}.tm-agenda-head b{font-size:14px}
-.tm-form-backdrop{position:absolute;z-index:30;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;padding:16px}.tm-form{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:15px;box-shadow:0 18px 60px #0003;padding:18px;display:flex;flex-direction:column;gap:12px}.tm-form-head{display:flex;align-items:center;justify-content:space-between;font-size:16px}.tm-form-close{border:0;background:var(--bg2);color:var(--tx2);width:30px;height:30px;border-radius:8px;font-size:20px;cursor:pointer}.tm-form label{display:flex;flex-direction:column;gap:5px;color:var(--tx2);font-size:11.5px}.tm-form input,.tm-form textarea,.tm-form select{width:100%;border:1px solid var(--bd);border-radius:9px;background:var(--bg2);color:var(--tx);padding:9px 11px;font:inherit;font-size:13px;outline:0;user-select:text}.tm-form input:focus,.tm-form textarea:focus,.tm-form select:focus{border-color:var(--ac)}.tm-form textarea{resize:vertical;min-height:85px;line-height:1.8}.tm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tm-form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--bd);padding-top:10px}.tm-form-foot small{color:var(--tx2);font-size:10.5px}.tm-form-foot>span{display:flex;gap:6px}
+.tm-form-backdrop{position:fixed;z-index:60;inset:0 0 var(--kb,0px) 0;background:#0006;backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain}.tm-form{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:15px;box-shadow:0 18px 60px #0003;padding:18px;display:flex;flex-direction:column;gap:12px}.tm-form-head{display:flex;align-items:center;justify-content:space-between;font-size:16px}.tm-form-close{border:0;background:var(--bg2);color:var(--tx2);width:30px;height:30px;border-radius:8px;font-size:20px;cursor:pointer}.tm-form label{display:flex;flex-direction:column;gap:5px;color:var(--tx2);font-size:11.5px}.tm-form input,.tm-form textarea,.tm-form select{width:100%;border:1px solid var(--bd);border-radius:9px;background:var(--bg2);color:var(--tx);padding:9px 11px;font:inherit;font-size:13px;outline:0;user-select:text}.tm-form input:focus,.tm-form textarea:focus,.tm-form select:focus{border-color:var(--ac)}.tm-form textarea{resize:vertical;min-height:85px;line-height:1.8}.tm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tm-form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--bd);padding-top:10px}.tm-form-foot small{color:var(--tx2);font-size:10.5px}.tm-form-foot>span{display:flex;gap:6px}
 .tm-date-field{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--tx2);font-size:11.5px}
 .tm-date-control{display:block;position:relative;min-width:0;cursor:pointer}
 .tm-date-control input{padding-inline-end:37px!important;cursor:pointer;caret-color:transparent}
 .tm-date-control>.ic{position:absolute;inset-inline-end:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ac);pointer-events:none}
-.tm-date-popover{position:absolute;top:calc(100% + 7px);inset-inline-start:0;z-index:65;width:min(286px,calc(100vw - 56px));padding:11px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;box-shadow:0 16px 42px #0003;direction:rtl;color:var(--tx);animation:tmDateIn .13s ease-out}
+.tm-date-popover{position:fixed;z-index:65;width:min(286px,calc(100vw - 28px));padding:11px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;box-shadow:0 16px 42px #0003;direction:rtl;color:var(--tx);animation:tmDateIn .13s ease-out}
 .tm-date-popover[hidden]{display:none}
 @keyframes tmDateIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 .tm-date-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -247,7 +248,7 @@ button,.di{touch-action:manipulation}
 .tm-date-weekdays span{height:23px;display:grid;place-items:center;color:var(--tx2);font-size:9.5px}
 .tm-date-day{height:30px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--tx);font:inherit;font-size:11px;cursor:pointer}
 .tm-date-day:hover{background:var(--acbg);color:var(--ac)}.tm-date-day.selected{background:var(--ac);color:#fff;font-weight:800}
-.tm-date-day.today:not(.selected){border-color:var(--ac);color:var(--ac);font-weight:800}.tm-date-day.empty{visibility:hidden;pointer-events:none}
+.tm-date-day.today:not(.selected){border-color:var(--ac);color:var(--ac);font-weight:800}.tm-date-day.is-blank{visibility:hidden;pointer-events:none}
 .tm-date-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--bd);padding-top:8px;margin-top:8px}
 .tm-date-foot button{font-size:10.5px}.tm-date-foot .today{background:var(--acbg);border-color:transparent;color:var(--ac);font-weight:700}
 @media(max-width:760px){#mb{padding-inline:7px}.pd-header-brand{font-size:12.5px}#clk{min-width:0;font-size:10px;max-width:45vw;overflow:hidden;text-overflow:ellipsis}.tm .hb{height:auto;min-height:56px;flex-wrap:wrap;padding:6px 48px 6px 44px}.tm .hb .ttl{flex:1 1 100%;text-align:center}.tm-head-actions{width:100%;justify-content:center}.tm-switch button{padding:0 8px}.tm-main{padding:11px}.tm-overview{gap:6px}.tm-overview>div{padding:8px}.tm-overview b{font-size:18px}.tm-overview small{font-size:9.5px}.tm-toolbar{gap:8px}.tm-search{max-width:none;min-width:100%}.tm-filters{width:100%;overflow:auto;flex-wrap:nowrap}.tm-filters button{flex:none}.tm-task{gap:7px;padding:9px}.tm-task-meta{gap:6px}.tm-priority{display:none}.tm-icon-btn{width:27px;height:27px}.tm-day{height:55px;padding:6px 4px}.tm-day i{font-size:8px}.tm-weekdays span{font-size:9.5px;padding:7px 0}.tm-agenda-head{align-items:flex-start}.tm-agenda-head .btn{font-size:10.5px;padding:0 8px}.tm-form-grid{grid-template-columns:1fr 1fr}.tm-form{padding:13px}.tm-form-foot{align-items:flex-start;flex-direction:column}.tm-form-foot>span{width:100%}.tm-form-foot .btn{flex:1}}
@@ -492,6 +493,213 @@ button,.di{touch-action:manipulation}
  .tm-task-body{min-width:0}
 }
 
+/* ===== PairDesk v8: calmer task workspace, clearer categories, smoother mobile ===== */
+#toast{pointer-events:none;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--tx) 92%,#000);box-shadow:0 12px 34px rgba(0,0,0,.3);font-size:12.5px}
+#toast button{pointer-events:auto;padding:2px 4px}
+#toast span{display:block;min-width:0;overflow-wrap:anywhere}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+#toast{animation:toastIn .18s ease-out}
+
+.tm{--tm-soft:color-mix(in srgb,var(--bg2) 78%,var(--bg));--tm-line:color-mix(in srgb,var(--bd) 84%,transparent)}
+.tm .hb.tm-hb{height:56px;min-height:56px;flex-wrap:nowrap;justify-content:flex-start;padding:0 12px 0 58px;gap:8px}
+.tm .hb.tm-hb .tm-head-actions{flex:1;justify-content:flex-start;min-width:0}
+body.tm-focused #pd-new-task{display:none}
+.tm .hb.tm-hb .cl{left:6px;top:50%;margin-top:-20px}
+.tm-switch{gap:3px;padding:3px;border:1px solid var(--tm-line);background:var(--tm-soft)}
+.tm-switch button{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:31px;padding:0 11px}
+.tm-switch button .ic{width:14px;height:14px}
+.tm-switch button.on{background:var(--bg);color:var(--ac);box-shadow:0 1px 3px #0002}
+.tm-add-icon{width:36px;height:36px;border-radius:11px;box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 14%,transparent)}
+.tm-main{padding:16px 16px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.tm-content{max-width:1100px;margin:0 auto}
+
+.tm-overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 9px;max-width:none}
+.tm-overview>div{padding:10px 12px;border-radius:13px;background:var(--tm-soft);border-color:var(--tm-line);position:relative;overflow:hidden}
+.tm-overview>div:after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--stat-c,var(--bd));opacity:.9}
+.tm-overview .tm-stat-total{--stat-c:#64748b}
+.tm-overview .tm-stat-open{--stat-c:#f59e0b}
+.tm-overview .tm-stat-doing{--stat-c:#2563eb}
+.tm-overview .tm-stat-done{--stat-c:#16a34a}
+.tm-overview small{font-size:10.5px;font-weight:600}
+.tm-overview b{font-size:20px;line-height:1.25}
+.tm-progress{height:5px;border-radius:999px;background:var(--tm-soft);overflow:hidden;margin:0 0 14px}
+.tm-progress i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--ac),#16a34a);transition:width .35s ease}
+
+.tm-toolbar{position:sticky;top:-16px;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 10px;padding:8px 0;background:var(--bg);box-shadow:0 10px 14px -14px #0006}
+.tm-search-wrap{display:flex;align-items:center;gap:8px;min-width:0;height:38px;padding:0 11px;border:1px solid var(--tm-line);border-radius:11px;background:var(--tm-soft);color:var(--tx2);transition:border-color .15s,box-shadow .15s}
+.tm-search-wrap:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--acbg);color:var(--ac)}
+.tm-search-wrap>.ic{width:16px;height:16px;flex:none}
+.tm-search{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--tx);padding:0;font:inherit;font-size:12.5px;outline:0;user-select:text}
+.tm-search::placeholder{color:var(--tx2)}
+.tm-search::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.tm-search-clear{width:25px;height:25px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:color-mix(in srgb,var(--tx2) 15%,transparent);color:var(--tx);font:inherit;font-size:16px;line-height:1;padding:0 0 2px;cursor:pointer}
+.tm-search-clear:hover{background:color-mix(in srgb,var(--tx2) 26%,transparent)}
+.tm-search-clear[hidden]{display:none}
+.tm-status-tabs{display:flex;gap:3px;flex-wrap:nowrap;padding:3px;border:1px solid var(--tm-line);border-radius:11px;background:var(--tm-soft);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tm-status-tabs::-webkit-scrollbar{display:none}
+.tm-status-tabs button{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:var(--tx2);font:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex:none}
+.tm-status-tabs button b{font-size:9.5px;line-height:16px;min-width:16px;padding:0 4px;border-radius:6px;background:color-mix(in srgb,var(--bd) 70%,transparent);font-variant-numeric:tabular-nums}
+.tm-status-tabs button.on{background:var(--bg);color:var(--ac);font-weight:750;box-shadow:0 1px 3px #0002}
+.tm-status-tabs button.on b{background:var(--acbg);color:var(--ac)}
+
+.tm-cats{border:1px solid var(--tm-line);border-radius:14px;background:color-mix(in srgb,var(--bg2) 55%,var(--bg));padding:9px 10px 10px;margin:0 0 12px;min-width:0}
+.tm-cats-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;color:var(--tx2);font-size:10.5px;font-weight:700}
+.tm-cats-head>span{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.tm-cats-head .ic{width:13px;height:13px;color:var(--ac)}
+.tm-cats-add{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border:1px dashed color-mix(in srgb,var(--ac) 40%,var(--bd));border-radius:7px;background:transparent;color:var(--ac);font:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tm-cats-add:hover{background:var(--acbg)}
+.tm-cats-add .ic{width:12px;height:12px}
+.tm-cat-list{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:1px 1px 3px;min-width:0}
+.tm-cat{display:inline-flex;align-items:stretch;flex:none;border:1px solid var(--tm-line);border-radius:9px;background:var(--bg);overflow:hidden;transition:border-color .15s,background .15s}
+.tm-cat.on{border-color:color-mix(in srgb,var(--tc,var(--ac)) 62%,var(--bd));background:color-mix(in srgb,var(--tc,var(--ac)) 9%,var(--bg));box-shadow:0 0 0 1px color-mix(in srgb,var(--tc,var(--ac)) 22%,transparent)}
+.tm-cat-main{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 9px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:11px;cursor:pointer;max-width:170px}
+.tm-cat-main>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-cat-main>b{font-size:9.5px;line-height:16px;min-width:16px;padding:0 4px;border-radius:5px;background:var(--tm-soft);color:var(--tx2);font-variant-numeric:tabular-nums}
+.tm-cat.on .tm-cat-main{color:var(--tc,var(--ac));font-weight:750}
+.tm-cat.on .tm-cat-main>b{background:color-mix(in srgb,var(--tc,var(--ac)) 15%,transparent);color:var(--tc,var(--ac))}
+.tm-dot{width:7px;height:7px;border-radius:50%;background:var(--tc,var(--tx2));flex:none}
+.tm-cat-more{width:26px;border:0;border-inline-start:1px solid var(--tm-line);background:transparent;color:var(--tx2);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.tm-cat-more:hover{background:var(--tm-soft);color:var(--ac)}.tm-cat-more .ic{width:13px;height:13px}
+.tm-cat-hint{color:var(--tx2);font-size:10.5px;padding:5px 2px;white-space:nowrap}
+
+.tm-task-list{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.tm-task{position:relative;gap:10px;padding:11px 12px;border-radius:13px;border-color:var(--tm-line);background:var(--bg);overflow:hidden;transition:border-color .16s,background .16s,opacity .18s,transform .18s}
+.tm-task:before{content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--tc,transparent)}
+.tm-task:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));background:color-mix(in srgb,var(--bg2) 35%,var(--bg))}
+.tm-task.is-pinned{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));background:color-mix(in srgb,var(--acbg) 22%,var(--bg))}
+.tm-task.is-done{opacity:.72}.tm-task.is-done:hover{opacity:1}
+.tm-check{width:26px;height:26px;border-radius:9px;transition:background .15s,border-color .15s,transform .1s}
+.tm-check:active{transform:scale(.9)}
+.tm-task-body{display:flex;flex-direction:column;gap:4px}
+.tm-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.tm-task-title{font-size:13px;line-height:1.55;min-width:0}
+.tm-task-body p{margin:0;font-size:11px;line-height:1.65;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tm-task-meta{gap:5px 10px;font-size:10px;line-height:1.6}
+.tm-task-meta>span{min-width:0;max-width:100%}
+.tm-task-meta .ic{width:11.5px;height:11.5px}
+.tm-due-overdue{color:var(--red)!important;font-weight:650}
+.tm-due-today{color:var(--ac)!important;font-weight:650}
+.tm-status{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:var(--tm-soft);font-size:9.5px;font-weight:650}
+.tm-status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.tm-status.st-todo{color:#b45309;background:color-mix(in srgb,#f59e0b 13%,transparent)}
+.tm-status.st-doing{color:var(--ac);background:var(--acbg)}
+.tm-status.st-done{color:#15803d;background:color-mix(in srgb,#22c55e 14%,transparent)}
+.tm-priority{font-size:9.5px;padding:2px 7px;border-radius:999px;flex:none}
+.tm-priority.high{font-weight:700}
+.tm-tab-label{display:inline-flex;align-items:center;gap:4px;color:var(--tc,var(--ac))!important;background:color-mix(in srgb,var(--tc,var(--ac)) 10%,transparent);border-radius:999px;padding:2px 7px;font-size:9.5px}
+.tm-tab-label .ic{width:10px;height:10px}
+.tm-actions{display:flex;align-items:center;gap:2px;flex:none;align-self:flex-start;margin-top:-1px}
+.tm-more{display:none}
+.tm-search-empty{min-height:120px}
+.tm-empty b{font-size:13.5px}.tm-empty span{max-width:330px;line-height:1.8}
+.tm-empty .btn{height:36px;font-size:12px;margin-top:2px}
+
+.tm-form-backdrop{z-index:60;background:color-mix(in srgb,#000 42%,transparent);backdrop-filter:blur(2px);padding:14px}
+.tm-form{width:min(560px,100%);border-radius:17px;gap:11px;padding:16px;box-shadow:0 24px 80px #0004}
+.tm-form-head>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tm-form-head small{font-size:10.5px;color:var(--tx2);font-weight:500}
+.tm-form-status{border-radius:9px;background:color-mix(in srgb,#22c55e 12%,transparent);color:#15803d;font-size:11px;padding:8px 10px;line-height:1.6}
+.tm-form-status.err{background:color-mix(in srgb,var(--red) 11%,transparent);color:var(--red)}
+.tm-form-status[hidden]{display:none}
+.tm-form label{font-size:11px;font-weight:600}
+.tm-form input,.tm-form textarea,.tm-form select{font-size:13.5px;padding:10px 11px}
+.tm-form textarea{min-height:78px}
+.tm-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm-inline-add{height:24px;border:0;border-radius:6px;background:var(--acbg);color:var(--ac);font:inherit;font-size:9.5px;font-weight:700;padding:0 7px;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.tm-inline-add .ic{width:11px;height:11px}
+.tm-form-foot{padding-top:11px;gap:8px;flex-wrap:wrap}
+.tm-form-foot>span{margin-inline-start:auto}
+.tm-form-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;width:auto}
+.tm-form-actions .btn{height:37px;font-size:12px;margin:0;white-space:nowrap}
+.tm-form-actions .btn.primary{padding:0 16px;order:1}
+.tm-form-actions .btn.next{order:2}
+.tm-form-actions .btn[data-tm-cancel]{order:3}
+.tm-form-actions .btn.next{background:var(--acbg);color:var(--ac);font-weight:650}
+.tm-form-actions .btn.next[hidden]{display:none}
+.tm-day{transition:background .15s,box-shadow .15s}
+.tm-day:hover{background:var(--bg2)}
+.tm-day.selected:hover{background:var(--acbg)}
+.tm-day-dots{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-top:auto;min-height:8px}
+.tm-day-dots i{width:5px;height:5px;border-radius:50%;background:var(--dc,var(--ac));display:block}
+.tm-day i{margin-top:auto}
+.tm-day-agenda .tm-empty.compact{min-height:84px}
+
+@media(max-width:760px){
+ #toast{top:auto;bottom:calc(94px + env(safe-area-inset-bottom));max-width:calc(100vw - 18px);padding:9px 14px;font-size:12px}
+ .tm .hb.tm-hb{height:54px;min-height:54px;flex-wrap:nowrap;align-content:center;padding:0 9px 0 54px;gap:6px}
+ .tm .hb.tm-hb>.cl{left:5px;top:50%;margin-top:-20px}
+ .tm .hb.tm-hb .tm-head-actions{width:auto;flex:1;justify-content:flex-start;gap:6px}
+ .tm-switch{padding:2px}.tm-switch button{height:30px;padding:0 9px;font-size:10.5px}
+ .tm-switch button .ic{width:13px;height:13px}
+ .tm-add-icon{width:35px;height:35px;border-radius:11px}
+ .tm-main{padding:10px 10px max(16px,env(safe-area-inset-bottom))}
+ .tm-overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:7px}
+ .tm-overview>div{padding:7px 7px 7px 8px;border-radius:10px}
+ .tm-overview small{font-size:8.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tm-overview b{font-size:17px}
+ .tm-overview>div:after{top:6px;bottom:6px;width:2px}
+ .tm-progress{height:4px;margin-bottom:9px}
+ .tm-toolbar{top:-10px;grid-template-columns:1fr;gap:6px;padding:6px 0 7px;margin-bottom:8px}
+ .tm-search-wrap{height:37px}
+ .tm-status-tabs{width:100%;overflow-x:auto;justify-content:flex-start;border-radius:10px}
+ .tm-status-tabs button{flex:1;justify-content:center;padding:0 6px;height:29px;font-size:10px;gap:4px}
+ .tm-status-tabs button b{font-size:8.5px;min-width:14px;padding:0 3px}
+ .tm-cats{padding:8px 8px 9px;border-radius:11px;margin-bottom:9px}
+ .tm-cats-head{font-size:10px;margin-bottom:6px}
+ .tm-cats-add{height:25px;padding:0 7px}
+ .tm-cat-main{height:31px;padding:0 8px;font-size:10.5px;max-width:138px}
+ .tm-cat-more{width:25px}
+ .tm-cat-list{flex-wrap:wrap;overflow:visible;padding-bottom:1px}
+ .tm-task{gap:8px;padding:10px;border-radius:12px}
+ .tm-task.is-done{opacity:.62}
+ .tm-check{width:27px;height:27px;border-radius:9px}
+ .tm-title-row{gap:6px}
+ .tm-task-title{font-size:12.5px}
+ .tm-task-body p{font-size:10.5px;-webkit-line-clamp:2}
+ .tm-task-meta{font-size:9.5px;gap:4px 8px}
+ .tm-task-meta .ic{width:11px;height:11px}
+ .tm-status{font-size:9px;padding:2px 6px}
+ .tm-priority{display:inline-flex;font-size:9px;padding:2px 6px}
+ .tm-tab-label{font-size:9px;padding:2px 6px}
+ .tm-actions{gap:0}
+ .tm-act{display:none}
+ .tm-more{display:grid;width:29px;height:29px;margin-top:-1px}
+ .tm-icon-btn{width:29px;height:29px}
+ .tm-empty{min-height:150px;padding:18px 12px}
+ .tm-empty b{font-size:13px}
+ .tm-empty span{font-size:11px}
+ .tm-form-backdrop{align-items:flex-end;padding:0}
+ .tm-form{width:100%;max-height:calc(100% - 60px);border-radius:18px 18px 0 0;padding:14px 13px 0;gap:10px;animation:tmSheetIn .22s cubic-bezier(.22,.9,.32,1)}
+ .tm-form textarea{height:74px;min-height:74px}
+ @keyframes tmSheetIn{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+ .tm-form::before{content:"";width:38px;height:4px;border-radius:99px;background:var(--bd);margin:-4px auto 2px;flex:none}
+ .tm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tm-form-foot{position:sticky;bottom:0;z-index:4;flex-direction:column;align-items:stretch;gap:8px;margin:0 -13px;padding:10px 13px calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 18px -16px #0009}
+ .tm-form-foot>small{display:none}
+ .tm-form-foot>span{width:100%;margin:0}
+ .tm-form-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .tm-form-foot>.tm-form-actions{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:6px}
+ .tm-form-actions .btn{width:100%}
+ .tm-form-actions .btn.next{grid-column:1/-1;order:3}
+ .tm-form-actions .btn.primary{order:1}
+ .tm-form-actions .btn[data-tm-cancel]{order:2}
+ .tm-day{height:54px;padding:5px 4px}
+ .tm-day-dots i{width:4px;height:4px}
+ .tm-calendar-bar{margin-bottom:9px}
+ .tm-agenda-head .btn{font-size:10.5px;padding:0 9px;height:34px}
+ .tm-day-agenda{margin-top:13px}
+}
+@media(max-width:390px){
+ .tm .hb.tm-hb{min-height:52px;height:52px;padding-inline-end:7px}
+ .tm-switch button span{display:none}
+ .tm-switch button{padding:0 10px}
+ .tm-switch button .ic{width:15px;height:15px}
+ .tm-overview small{font-size:8px}
+ .tm-overview b{font-size:16px}
+ .tm-overview>div{padding:6px}
+ .tm-cat-main{max-width:122px}
+ .tm-form-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -808,8 +1016,9 @@ async function sync(manual){if(!on()){if(manual)toast('برای همگام‌س�
 }
 
 // ===== دیالوگ، منو، توست =====
+function hideToast(){clearTimeout(toast.t);const e=$('#toast');if(e)e.style.display='none'}
 function toast(m,al,fn,ms=2600){const e=$('#toast');e.innerHTML='<span>'+esc(m)+'</span>'+(al?`<button>${al}</button>`:'');e.style.display='flex';if(al)e.querySelector('button').onclick=()=>{e.style.display='none';fn()};clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',al?5500:ms)}
-function dlg(title,o={}){return new Promise(res=>{const ov=$('#ov');ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dw-dialog-title"><h3 id="dw-dialog-title">${esc(title)}</h3>${o.msg?`<p>${esc(o.msg)}</p>`:''}${o.value!==undefined?`<input id="di" value="${esc(o.value)}" autocomplete="off">`:''}<div class="row"><button id="dn">لغو</button><button id="dk" class="ok ${o.danger?'r':''}">${o.ok||'تأیید'}</button></div></div>`;ov.style.display='flex';
+function dlg(title,o={}){hideToast();return new Promise(res=>{const ov=$('#ov');ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dw-dialog-title"><h3 id="dw-dialog-title">${esc(title)}</h3>${o.msg?`<p>${esc(o.msg)}</p>`:''}${o.value!==undefined?`<input id="di" value="${esc(o.value)}" autocomplete="off">`:''}<div class="row"><button id="dn">لغو</button><button id="dk" class="ok ${o.danger?'r':''}">${o.ok||'تأیید'}</button></div></div>`;ov.style.display='flex';
  const i=$('#di');const done=v=>{ov.style.display='none';ov.innerHTML='';res(v)};$('#dn').onclick=()=>done(null);$('#dk').onclick=()=>done(i?i.value.trim()||null:true);ov.onpointerdown=e=>{if(e.target===ov)done(null)};if(i){i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')$('#dk').click();if(e.key==='Escape')done(null)}}})}
 const ctx=$('#ctx');let ctxAt=0,lpAt=0;
 function menu(x,y,items){ctx.innerHTML=items.map((it,i)=>it==='-'?'<hr>':`<button data-i="${i}" class="${it.r?'r':''}">${ico(it.i)}<span>${it.t}</span></button>`).join('');ctx.style.display='block';const w=ctx.offsetWidth,h=ctx.offsetHeight;ctx.style.left=Math.max(6,Math.min(x,innerWidth-w-6))+'px';ctx.style.top=Math.max(6,Math.min(y,innerHeight-h-6))+'px';ctxAt=Date.now();
@@ -895,9 +1104,9 @@ function md(src){
 
 // ===== پنجره‌ها (همیشه تمام‌صفحه) =====
 const wins=[];const TITLES={fm:'مدیریت فایل',ed:'ویرایشگر فایل',st:'تنظیمات',tr:'سطل زباله',tm:'مدیریت تسک‌ها'};
-function focusWin(w){wins.forEach(x=>x.el.classList.toggle('top',x===w));wins.push(wins.splice(wins.indexOf(w),1)[0]);titleBar()}
+function focusWin(w){wins.forEach(x=>x.el.classList.toggle('top',x===w));wins.push(wins.splice(wins.indexOf(w),1)[0]);document.body.classList.toggle('tm-focused',w.k==='tm');titleBar()}
 function titleBar(){}
-function closeWin(w){w.beforeClose&&w.beforeClose();w.el.remove();wins.splice(wins.indexOf(w),1);const t=wins[wins.length-1];if(t){t.el.classList.add('top');t.render&&t.render()}titleBar()}
+function closeWin(w){w.beforeClose&&w.beforeClose();w.el.remove();wins.splice(wins.indexOf(w),1);const t=wins[wins.length-1];document.body.classList.toggle('tm-focused',!!t&&t.k==='tm');if(t){t.el.classList.add('top');t.render&&t.render()}titleBar()}
 function makeWin(k,html,cls=''){const w={k,el:document.createElement('section')};w.el.className='win '+cls;w.el.tabIndex=-1;
  w.el.innerHTML=html.replace('<div class="hb">',`<div class="hb"><button class="cl" data-x title="بستن" aria-label="بستن پنجره"><span>${ico('close')}</span></button>`);$('#icons').before(w.el);wins.push(w);w.el.addEventListener('click',e=>{if(e.target.closest('[data-x]'))closeWin(w)});focusWin(w);return w}
 function installScrollNav(w,selector){if(w._scrollNav){w._scrollNav.selector=selector;return w._scrollNav.el}const nav=document.createElement('div');nav.className='scroll-nav';nav.innerHTML=`<button type="button" data-scroll="top" title="رفتن به ابتدای صفحه" aria-label="رفتن به ابتدای صفحه">${ico('up')}</button><button type="button" class="down" data-scroll="bottom" title="رفتن به انتهای صفحه" aria-label="رفتن به انتهای صفحه">${ico('up')}</button>`;w.el.appendChild(nav);let active=null,timer=0;const state={el:nav,selector};w._scrollNav=state;const onScroll=e=>{const t=e.target;if(!t||!t.matches||!t.matches(state.selector))return;active=t;nav.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>nav.classList.remove('visible'),1000)};w.el.addEventListener('scroll',onScroll,true);nav.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b||!active)return;const top=b.dataset.scroll==='top'?0:active.scrollHeight;active.scrollTo({top,behavior:'smooth'});nav.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>nav.classList.remove('visible'),1000)});const prior=w.beforeClose;w.beforeClose=()=>{clearTimeout(timer);w.el.removeEventListener('scroll',onScroll,true);prior&&prior()};return nav}
@@ -1081,44 +1290,92 @@ const pdPriorityLabel=p=>p==='high'?'زیاد':p==='low'?'کم':'معمولی';
 function pdTaskDueText(t){if(!t.dueDate)return'بدون موعد';const today=pdTodayIso();if(t.dueDate===today)return'امروز';if(t.dueDate<today)return'گذشته · '+pdJalaliLabel(t.dueDate);return pdJalaliLabel(t.dueDate)}
 function pdTaskSort(a,b){if(!!a.pinned!==!!b.pinned)return a.pinned?-1:1;if(a.status==='done'&&b.status!=='done')return 1;if(b.status==='done'&&a.status!=='done')return-1;const ad=a.dueDate||'9999-99-99',bd=b.dueDate||'9999-99-99';if(ad!==bd)return ad.localeCompare(bd);return Number(b.updatedAt||0)-Number(a.updatedAt||0)}
 function openTaskManager(){
- const w=makeWin('tm',`<div class="hb"><div class="ttl">تسک‌منیجر مشترک<small>برنامه‌ریزی مشترک دو همکار</small></div><div class="tm-head-actions"><button type="button" class="tm-add-icon" data-tm-add title="تسک جدید" aria-label="ایجاد تسک جدید">${ico('plus')}</button><div class="tm-switch"><button data-tm-view="list" class="on">فهرست تسک‌ها</button><button data-tm-view="calendar">تقویم شمسی</button></div></div></div><div class="tm-main"></div>`,'tm');
- const main=$('.tm-main',w.el);const state={view:'list',filter:'open',query:'',month:pdMonthFirst(pdDateFromIso(pdTodayIso())),selected:pdTodayIso()};
+ const w=makeWin('tm',`<div class="hb"><div class="tm-head-actions"><div class="tm-switch" role="tablist" aria-label="نمای تسک‌ها"><button type="button" role="tab" data-tm-view="list" class="on" aria-selected="true">${ico('list')}<span>فهرست</span></button><button type="button" role="tab" data-tm-view="calendar" aria-selected="false">${ico('calendar')}<span>تقویم</span></button></div><button type="button" class="tm-add-icon" data-tm-add title="تسک جدید" aria-label="ایجاد تسک جدید">${ico('plus')}</button></div></div><div class="tm-main"><div class="tm-content"></div></div>`,'tm');
+ $('.hb',w.el).classList.add('tm-hb');
+ const main=$('.tm-main',w.el),content=$('.tm-content',main);
+ const state={view:'list',filter:'open',query:'',month:pdMonthFirst(pdDateFromIso(pdTodayIso())),selected:pdTodayIso()};
+ const TAB_COLORS=['#2563eb','#0d9488','#7c3aed','#db2777','#ea580c','#ca8a04','#0891b2','#4f46e5','#16a34a','#dc2626'];
+ const tabColor=id=>{if(!id)return'';let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return TAB_COLORS[h%TAB_COLORS.length]};
+ const norm=s=>String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase();
  const all=()=>pdTaskData().tasks;
  const activeTabId=()=>state.filter.startsWith('tab:')?state.filter.slice(4):'';
+ const nextTabId=()=>'tab-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ const tabName=(doc,id)=>doc.tabs.find(t=>t.id===id)?.name||'';
  const addTab=async()=>{
-  const name=String(await dlg('ساخت تب جدید',{value:'تب جدید',ok:'ساخت'})||'').trim();if(!name)return;
-  const doc=pdTaskData();if(doc.tabs.some(t=>t.name.toLocaleLowerCase()===name.toLocaleLowerCase())){toast('تب دیگری با این نام وجود دارد');return}
-  const now=Date.now(),id='tab-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,7);
-  doc.tabs.push({id,name,createdAt:now,updatedAt:now,updatedBy:pdUser()});pdSaveTasks(doc);state.filter='tab:'+id;state.view='list';render();toast('تب جدید ساخته شد');
+  const name=String(await dlg('دستهٔ جدید',{value:'دستهٔ جدید',ok:'ساخت'})||'').trim();if(!name)return null;
+  const doc=pdTaskData();if(doc.tabs.some(t=>t.name.toLocaleLowerCase()===name.toLocaleLowerCase())){toast('دستهٔ دیگری با این نام وجود دارد');return null}
+  const now=Date.now(),id=nextTabId();
+  doc.tabs.push({id,name,createdAt:now,updatedAt:now,updatedBy:pdUser()});pdSaveTasks(doc);
+  state.filter='tab:'+id;state.view='list';render();toast('دستهٔ جدید ساخته شد');return id;
  };
  const openTabMenu=(button,id)=>{
   const tab=pdTaskData().tabs.find(t=>t.id===id);if(!tab)return;const r=button.getBoundingClientRect();
-  menu(r.left,r.bottom+5,[
-   {i:'edit',t:'تغییر نام تب',f:async()=>{const name=String(await dlg('تغییر نام تب',{value:tab.name,ok:'ذخیره'})||'').trim();if(!name)return;const doc=pdTaskData(),target=doc.tabs.find(t=>t.id===id);if(!target)return;if(doc.tabs.some(t=>t.id!==id&&t.name.toLocaleLowerCase()===name.toLocaleLowerCase())){toast('تب دیگری با این نام وجود دارد');return}target.name=name;target.updatedAt=Date.now();target.updatedBy=pdUser();pdSaveTasks(doc);render();toast('نام تب تغییر کرد')}},
-   {i:'trash',t:'حذف تب',r:1,f:async()=>{if(!(await dlg('حذف تب',{msg:`تب «${tab.name}» حذف شود؟ تسک‌های آن حذف نمی‌شوند و بدون دسته باقی می‌مانند.`,ok:'حذف',danger:1})))return;const doc=pdTaskData(),now=Date.now();doc.tabs=doc.tabs.filter(t=>t.id!==id);doc.deletedTabs=[...doc.deletedTabs.filter(t=>t.id!==id),{id,deletedAt:now,deletedBy:pdUser()}];doc.tasks.forEach(t=>{if(t.tabId===id){t.tabId='';t.updatedAt=now;t.updatedBy=pdUser()}});pdSaveTasks(doc);if(state.filter==='tab:'+id)state.filter='all';render();toast('تب حذف شد؛ تسک‌ها حفظ شدند')}}
-  ]);
+  const rename=async()=>{
+   const name=String(await dlg('تغییر نام دسته',{value:tab.name,ok:'ذخیره'})||'').trim();if(!name)return;
+   const doc=pdTaskData(),target=doc.tabs.find(t=>t.id===id);if(!target)return;
+   if(doc.tabs.some(t=>t.id!==id&&t.name.toLocaleLowerCase()===name.toLocaleLowerCase())){toast('دستهٔ دیگری با این نام وجود دارد');return}
+   target.name=name;target.updatedAt=Date.now();target.updatedBy=pdUser();pdSaveTasks(doc);render();toast('نام دسته تغییر کرد');
+  };
+  const remove=async()=>{
+   if(!(await dlg('حذف دسته',{msg:`دستهٔ «${tab.name}» حذف شود؟ تسک‌های آن حذف نمی‌شوند و بدون دسته باقی می‌مانند.`,ok:'حذف',danger:1})))return;
+   const doc=pdTaskData(),now=Date.now();
+   doc.tabs=doc.tabs.filter(t=>t.id!==id);
+   doc.deletedTabs=[...doc.deletedTabs.filter(t=>t.id!==id),{id,deletedAt:now,deletedBy:pdUser()}];
+   doc.tasks.forEach(t=>{if(t.tabId===id){t.tabId='';t.updatedAt=now;t.updatedBy=pdUser()}});
+   pdSaveTasks(doc);if(state.filter==='tab:'+id)state.filter='all';render();toast('دسته حذف شد؛ تسک‌ها حفظ شدند');
+  };
+  menu(r.left,r.bottom+5,[{i:'edit',t:'تغییر نام دسته',f:rename},{i:'trash',t:'حذف دسته',r:1,f:remove}]);
+ };
+ const togglePin=id=>{
+  const doc=pdTaskData(),t=doc.tasks.find(x=>x.id===id);if(!t)return;
+  t.pinned=!t.pinned;t.updatedAt=Date.now();t.updatedBy=pdUser();pdSaveTasks(doc);render();
+  if(navigator.vibrate)navigator.vibrate(8);toast(t.pinned?'تسک پین شد':'پین تسک برداشته شد');
+ };
+ const deleteTask=async id=>{
+  if(!(await dlg('حذف تسک',{msg:'این تسک از فهرست حذف شود؟ حذف در فضای مشترک نیز همگام می‌شود.',ok:'حذف',danger:1})))return;
+  const doc=pdTaskData(),now=Date.now();
+  doc.tasks=doc.tasks.filter(t=>t.id!==id);
+  doc.deleted=[...doc.deleted.filter(x=>x.id!==id),{id,deletedAt:now,deletedBy:pdUser()}];
+  pdSaveTasks(doc);render();toast('تسک حذف شد');
  };
  const openForm=(seed={},editId=null)=>{
-  $('.tm-form-backdrop',main)?.remove();const d=all().find(t=>t.id===editId)||null;const v=d||seed||{};const formTabs=pdTaskData().tabs;
+  hideToast();
+  document.querySelectorAll('.tm-form-backdrop').forEach(el=>el.remove());
+  const d=all().find(t=>t.id===editId)||null;const v=d||seed||{};const formTabs=pdTaskData().tabs;
   const suggestedTab=activeTabId();const initialTab=formTabs.some(t=>t.id===v.tabId)?v.tabId:(formTabs.some(t=>t.id===suggestedTab)?suggestedTab:'');
-  const box=document.createElement('div');box.className='tm-form-backdrop';
-  box.innerHTML=`<form class="tm-form" dir="rtl"><div class="tm-form-head"><b>${d?'ویرایش تسک':'تسک جدید'}</b><button type="button" class="tm-form-close" data-tm-cancel aria-label="بستن">×</button></div>
-   <label>عنوان تسک<input name="title" maxlength="180" required autofocus value="${esc(v.title||'') }" placeholder="مثلاً پیاده‌سازی صفحه ورود"></label>
-   <label>توضیحات<textarea name="description" rows="4" placeholder="جزئیات، لینک‌ها یا نکات لازم…">${esc(v.description||'')}</textarea></label>
+  const box=document.createElement('div');box.className='tm-form-backdrop';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',d?'ویرایش تسک':'تسک جدید');
+  box.innerHTML=`<form class="tm-form" dir="rtl" novalidate><div class="tm-form-head"><div><b>${d?'ویرایش تسک':'تسک جدید'}</b><small>${d?'اطلاعات تسک را به‌روز کنید':'کار جدید را ثبت کنید؛ می‌توانید بلافاصله تسک بعدی را هم بسازید.'}</small></div><button type="button" class="tm-form-close" data-tm-cancel aria-label="بستن">×</button></div>
+   <div class="tm-form-status" role="status" aria-live="polite" hidden></div>
+   <label>عنوان تسک<input name="title" maxlength="180" value="${esc(v.title||'')}" placeholder="مثلاً پیاده‌سازی صفحه ورود" autocomplete="off"></label>
+   <label>توضیحات<textarea name="description" rows="3" placeholder="جزئیات، لینک‌ها یا نکات لازم…">${esc(v.description||'')}</textarea></label>
    <div class="tm-form-grid"><div class="tm-date-field"><label for="tm-due">موعد (شمسی)</label><span class="tm-date-control"><input id="tm-due" name="due" value="${esc(v.dueDate?pdJalaliLabel(v.dueDate):'')}" placeholder="انتخاب تاریخ" inputmode="none" readonly aria-haspopup="dialog" aria-expanded="false">${ico('calendar')}</span><div class="tm-date-popover" role="dialog" aria-label="انتخاب تاریخ شمسی" hidden></div></div>
-   <label>تب / دسته‌بندی<select name="tabId"><option value="">بدون تب</option>${formTabs.map(t=>`<option value="${esc(t.id)}"${t.id===initialTab?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+   <div class="tm-date-field"><div class="tm-label-row"><label for="tm-tab">دسته‌بندی</label><button type="button" class="tm-inline-add" data-tm-form-tab>${ico('plus')} دسته</button></div><select id="tm-tab" name="tabId"><option value="">بدون دسته</option>${formTabs.map(t=>`<option value="${esc(t.id)}"${t.id===initialTab?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
    <label>وضعیت<select name="status"><option value="todo"${(v.status||'todo')==='todo'?' selected':''}>برای انجام</option><option value="doing"${v.status==='doing'?' selected':''}>در حال انجام</option><option value="done"${v.status==='done'?' selected':''}>انجام‌شده</option></select></label>
    <label>اولویت<select name="priority"><option value="normal"${(v.priority||'normal')==='normal'?' selected':''}>معمولی</option><option value="high"${v.priority==='high'?' selected':''}>زیاد</option><option value="low"${v.priority==='low'?' selected':''}>کم</option></select></label>
-   <label>مسئول<input name="assignee" maxlength="80" value="${esc(v.assignee||pdUser())}" placeholder="نام همکار یا هر دو"></label></div>
-   <div class="tm-form-foot"><small>ثبت‌کننده: ${esc(d?.createdBy||pdUser())}</small><span><button type="button" class="btn g" data-tm-cancel>انصراف</button><button type="submit" class="btn">${d?'ذخیره تغییرات':'ایجاد تسک'}</button></span></div></form>`;
-  main.appendChild(box);const form=$('.tm-form',box);const dateInput=$('input[name=due]',form),datePicker=$('.tm-date-popover',form);let pickerMonth=pdMonthFirst(pdDateFromIso(v.dueDate||pdTodayIso()));
-  const closeDatePicker=()=>{datePicker.hidden=true;dateInput.setAttribute('aria-expanded','false')};
+   <label>مسئول<input name="assignee" maxlength="80" value="${esc(v.assignee||pdUser())}" placeholder="نام همکار یا هر دو" autocomplete="off"></label></div>
+   <div class="tm-form-foot"><small>ثبت‌کننده: ${esc(d?.createdBy||pdUser())}</small><span class="tm-form-actions"><button type="button" class="btn g" data-tm-cancel>انصراف</button>${d?'':`<button type="button" class="btn next" data-tm-save-next>ذخیره و ساخت بعدی</button>`}<button type="submit" class="btn primary">${d?'ذخیره تغییرات':'ایجاد تسک'}</button></span></div></form>`;
+  document.body.appendChild(box);
+  const form=$('.tm-form',box),titleInput=$('input[name=title]',form),statusBox=$('.tm-form-status',form);
+  const dateInput=$('input[name=due]',form),datePicker=$('.tm-date-popover',form),tabSelect=$('select[name=tabId]',form);
+  let pickerMonth=pdMonthFirst(pdDateFromIso(v.dueDate||pdTodayIso())),submitNext=false,flashTimer=0;
+  const flash=(msg,kind='ok')=>{
+   if(!statusBox)return;statusBox.textContent=msg;statusBox.hidden=false;statusBox.classList.toggle('err',kind==='err');
+   clearTimeout(flashTimer);flashTimer=setTimeout(()=>{statusBox.hidden=true},4200);
+  };
+  const closeDatePicker=()=>{datePicker.hidden=true;datePicker.classList.remove('up');dateInput.setAttribute('aria-expanded','false')};
   const renderDatePicker=()=>{
    const first=pdMonthFirst(pickerMonth),parts=pdJParts(first),next=pdShiftMonth(first,1),count=Math.round((next-first)/86400000),offset=(first.getUTCDay()+1)%7,selected=pdJalaliToIso(dateInput.value)||'';
-   const cells=[];for(let i=0;i<42;i++){const day=i-offset+1;if(day<1||day>count){cells.push('<span class="tm-date-day empty" aria-hidden="true"></span>');continue}const date=new Date(first);date.setUTCDate(day);const iso=pdIso(date),cls=['tm-date-day',iso===selected?'selected':'',iso===pdTodayIso()?'today':''].filter(Boolean).join(' ');cells.push(`<button type="button" class="${cls}" data-pd-date="${iso}" aria-pressed="${iso===selected?'true':'false'}">${pdFa(day)}</button>`)}
+   const cells=[];const rows=Math.ceil((offset+count)/7),total=rows*7;for(let i=0;i<total;i++){const day=i-offset+1;if(day<1||day>count){cells.push('<span class="tm-date-day is-blank" aria-hidden="true"></span>');continue}const date=new Date(first);date.setUTCDate(day);const iso=pdIso(date),cls=['tm-date-day',iso===selected?'selected':'',iso===pdTodayIso()?'today':''].filter(Boolean).join(' ');cells.push(`<button type="button" class="${cls}" data-pd-date="${iso}" aria-pressed="${iso===selected?'true':'false'}">${pdFa(day)}</button>`)}
    datePicker.innerHTML=`<div class="tm-date-head"><button type="button" data-date-prev aria-label="ماه قبل">‹</button><b>${PD_MONTHS[parts.month-1]} ${pdFa(parts.year)}</b><button type="button" data-date-next aria-label="ماه بعد">›</button></div><div class="tm-date-weekdays">${PD_WEEKDAYS.map(x=>`<span>${x}</span>`).join('')}</div><div class="tm-date-days">${cells.join('')}</div><div class="tm-date-foot"><button type="button" data-date-clear>پاک کردن تاریخ</button><button type="button" class="today" data-date-today>امروز</button></div>`;
    datePicker.hidden=false;dateInput.setAttribute('aria-expanded','true');
+   const r=dateInput.getBoundingClientRect(),pw=Math.min(286,innerWidth-28),ph=datePicker.offsetHeight,formRect=form.getBoundingClientRect();
+   const foot=$('.tm-form-foot',form),limit=foot?foot.getBoundingClientRect().top-8:innerHeight-10;
+   const left=Math.max(10,Math.min(innerWidth-pw-10,r.right-pw));
+   let top=r.bottom+7;
+   if(top+ph>Math.min(innerHeight-10,limit)&&r.top-ph-7>formRect.top+4)top=r.top-ph-7;
+   datePicker.style.left=left+'px';datePicker.style.top=Math.max(10,top)+'px';
   };
+  form.addEventListener('scroll',()=>{if(!datePicker.hidden)closeDatePicker()},{passive:true});
   form.addEventListener('click',e=>{
    if(e.target.closest('.tm-date-control')){e.preventDefault();if(datePicker.hidden){const current=pdJalaliToIso(dateInput.value);if(current)pickerMonth=pdMonthFirst(pdDateFromIso(current));renderDatePicker()}else closeDatePicker();return}
    if(e.target.closest('[data-date-prev]')){pickerMonth=pdShiftMonth(pickerMonth,-1);renderDatePicker();return}
@@ -1127,52 +1384,141 @@ function openTaskManager(){
    if(e.target.closest('[data-date-today]')){const today=pdTodayIso();dateInput.value=pdJalaliLabel(today);pickerMonth=pdMonthFirst(pdDateFromIso(today));closeDatePicker();return}
    if(e.target.closest('[data-date-clear]')){dateInput.value='';closeDatePicker();return}
    if(!e.target.closest('.tm-date-field'))closeDatePicker();
+   if(e.target.closest('[data-tm-form-tab]')){
+    e.preventDefault();
+    (async()=>{
+     const name=String(await dlg('دستهٔ جدید',{value:'دستهٔ جدید',ok:'ساخت'})||'').trim();if(!name)return;
+     const doc=pdTaskData();
+     if(doc.tabs.some(t=>t.name.toLocaleLowerCase()===name.toLocaleLowerCase())){flash('دستهٔ دیگری با این نام وجود دارد.','err');return}
+     const now=Date.now(),id=nextTabId();
+     doc.tabs.push({id,name,createdAt:now,updatedAt:now,updatedBy:pdUser()});pdSaveTasks(doc);
+     const opt=document.createElement('option');opt.value=id;opt.textContent=name;tabSelect.appendChild(opt);tabSelect.value=id;
+     flash(`دستهٔ «${name}» ساخته شد و انتخاب شد.`);
+    })();
+    return;
+   }
+   if(e.target.closest('[data-tm-save-next]')){e.preventDefault();submitNext=true;if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));return}
   });
   form.addEventListener('keydown',e=>{if(e.key==='Escape'&&!datePicker.hidden){closeDatePicker();e.stopPropagation()}});
-  $('input[name=title]',form).focus();
-  box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-tm-cancel]'))box.remove()});
-  form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),title=String(fd.get('title')||'').trim();if(!title){toast('عنوان تسک را وارد کنید');return}
-   const dateRaw=String(fd.get('due')||'').trim();const dueDate=dateRaw?pdJalaliToIso(dateRaw):null;if(dateRaw&&!dueDate){toast('تاریخ شمسی معتبر نیست؛ نمونه: ۱۴۰۵/۰۹/۲۲');return}
+  box.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&datePicker.hidden){e.stopPropagation();box.remove();return}
+   if(e.key==='Tab'){
+    const f=[...form.querySelectorAll('input,textarea,select,button,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+   }
+  });
+  form.scrollTop=0;titleInput.focus({preventScroll:true});
+  box.addEventListener('click',e=>{
+   if(e.target===box||e.target.closest('[data-tm-cancel]')){
+    closeDatePicker();box.remove();if(state.view==='list')$('.tm-search',main)?.blur();
+   }
+  });
+  form.addEventListener('submit',e=>{
+   e.preventDefault();const next=submitNext;submitNext=false;const fd=new FormData(form),title=String(fd.get('title')||'').trim();
+   if(!title){flash('عنوان تسک را وارد کنید.','err');titleInput.focus();return}
+   const dateRaw=String(fd.get('due')||'').trim();const dueDate=dateRaw?pdJalaliToIso(dateRaw):null;
+   if(dateRaw&&!dueDate){flash('تاریخ شمسی معتبر نیست؛ نمونه: ۱۴۰۵/۰۹/۲۲','err');return}
    const now=Date.now(),doc=pdTaskData(),old=doc.tasks.find(t=>t.id===editId),tabId=String(fd.get('tabId')||'');const validTab=doc.tabs.some(t=>t.id===tabId)?tabId:'';
    const task={...(old||{}),id:old?.id||pdTaskId(),title,description:String(fd.get('description')||'').trim(),dueDate,status:String(fd.get('status')||'todo'),priority:String(fd.get('priority')||'normal'),assignee:String(fd.get('assignee')||pdUser()).trim()||pdUser(),tabId:validTab,pinned:!!old?.pinned,createdAt:old?.createdAt||now,createdBy:old?.createdBy||pdUser(),updatedAt:now,updatedBy:pdUser()};
-   doc.tasks=doc.tasks.filter(t=>t.id!==task.id);doc.tasks.push(task);doc.deleted=doc.deleted.filter(x=>x.id!==task.id);pdSaveTasks(doc);box.remove();state.filter=task.tabId?'tab:'+task.tabId:'all';render();toast(old?'تسک به‌روزرسانی شد':'تسک ایجاد شد');
+   doc.tasks=doc.tasks.filter(t=>t.id!==task.id);doc.tasks.push(task);doc.deleted=doc.deleted.filter(x=>x.id!==task.id);pdSaveTasks(doc);
+   if(!old){
+    const hidden=state.filter==='open'&&task.status!=='todo'||state.filter==='doing'&&task.status!=='doing'||state.filter==='done'&&task.status!=='done'||state.filter==='uncat'&&!!task.tabId||state.filter.startsWith('tab:')&&task.tabId!==activeTabId();
+    const q=norm(state.query).trim();
+    if(q&&!norm(task.title+' '+(task.description||'')+' '+(task.assignee||'')+' '+tabName(doc,task.tabId)).includes(q))state.query='';
+    if(hidden)state.filter='all';
+   }
+   if(next){
+    render();
+    const nextTitle=$('input[name=title]',form);if(nextTitle)nextTitle.value='';const nextDesc=$('textarea[name=description]',form);if(nextDesc)nextDesc.value='';
+    closeDatePicker();flash(`تسک «${title}» ساخته شد. تسک بعدی را وارد کنید.`);
+    if(navigator.vibrate)navigator.vibrate(10);
+    form.scrollTop=0;if(nextTitle)nextTitle.focus({preventScroll:true});
+   }else{
+    closeDatePicker();box.remove();render();toast(old?'تسک به‌روزرسانی شد':'تسک ایجاد شد');
+    requestAnimationFrame(()=>{const el=content.querySelector(`[data-task="${task.id}"]`);el&&el.scrollIntoView({block:'nearest'})});
+   }
   });
  };
- const taskCard=t=>{const tabName=pdTaskData().tabs.find(x=>x.id===t.tabId)?.name||'';return `<article class="tm-task ${t.status==='done'?'is-done':''} ${t.pinned?'is-pinned':''}" data-task="${esc(t.id)}"><button class="tm-check ${t.status==='done'?'on':''}" data-task-toggle="${esc(t.id)}" title="تغییر وضعیت">${t.status==='done'?ico('check'):''}</button><div class="tm-task-body"><div class="tm-task-title">${esc(t.title)}</div>${t.description?`<p>${esc(qnExcerpt(t.description,26))}</p>`:''}<div class="tm-task-meta"><span>${ico('calendar')} ${pdTaskDueText(t)}</span><span>${ico('users')} ${esc(t.assignee||'بدون مسئول')}</span><span>${pdStatusLabel(t.status)}</span>${tabName?`<span class="tm-tab-label">${ico('folder')} ${esc(tabName)}</span>`:''}</div></div><span class="tm-priority ${esc(t.priority||'normal')}">${pdPriorityLabel(t.priority)}</span><button class="tm-icon-btn tm-pin-btn ${t.pinned?'on':''}" data-task-pin="${esc(t.id)}" title="${t.pinned?'برداشتن پین':'پین کردن تسک'}" aria-label="${t.pinned?'برداشتن پین':'پین کردن تسک'}">${ico('pin-task')}</button><button class="tm-icon-btn" data-task-edit="${esc(t.id)}" title="ویرایش">${ico('edit')}</button><button class="tm-icon-btn danger" data-task-delete="${esc(t.id)}" title="حذف">${ico('trash')}</button></article>`};
+ const taskCard=(t,doc)=>{
+  const tab=doc.tabs.find(x=>x.id===t.tabId);const color=tab?tabColor(tab.id):'';const done=t.status==='done';
+  const overdue=!done&&t.dueDate&&t.dueDate<pdTodayIso(),today=!done&&t.dueDate===pdTodayIso();
+  const stCls=done?'st-done':t.status==='doing'?'st-doing':'st-todo';
+  const prio=t.priority&&t.priority!=='normal'?`<span class="tm-priority ${esc(t.priority)}">${pdPriorityLabel(t.priority)}</span>`:'';
+  const search=norm(t.title+' '+(t.description||'')+' '+(t.assignee||'')+' '+(tab?.name||''));
+  return `<article class="tm-task ${done?'is-done':''} ${t.pinned?'is-pinned':''}" data-task="${esc(t.id)}" data-search="${esc(search)}" style="${color?`--tc:${color}`:''}"><button type="button" class="tm-check ${done?'on':''}" data-task-toggle="${esc(t.id)}" title="${done?'بازگرداندن به انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" aria-label="${done?'بازگرداندن به انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" aria-pressed="${done?'true':'false'}">${done?ico('check'):''}</button><div class="tm-task-body"><div class="tm-title-row"><div class="tm-task-title">${esc(t.title)}</div>${prio}</div>${t.description?`<p>${esc(qnExcerpt(t.description,46))}</p>`:''}<div class="tm-task-meta"><span class="${overdue?'tm-due-overdue':today?'tm-due-today':''}">${ico('calendar')} ${pdTaskDueText(t)}</span><span>${ico('users')} ${esc(t.assignee||'بدون مسئول')}</span><span class="tm-status ${stCls}">${pdStatusLabel(t.status)}</span>${tab?`<span class="tm-tab-label" style="--tc:${color}"><i class="tm-dot"></i>${esc(tab.name)}</span>`:''}</div></div><div class="tm-actions"><button type="button" class="tm-icon-btn tm-pin-btn tm-act ${t.pinned?'on':''}" data-task-pin="${esc(t.id)}" title="${t.pinned?'برداشتن پین':'پین کردن تسک'}" aria-label="${t.pinned?'برداشتن پین':'پین کردن تسک'}">${ico('pin-task')}</button><button type="button" class="tm-icon-btn tm-act" data-task-edit="${esc(t.id)}" title="ویرایش" aria-label="ویرایش تسک">${ico('edit')}</button><button type="button" class="tm-icon-btn danger tm-act" data-task-delete="${esc(t.id)}" title="حذف" aria-label="حذف تسک">${ico('trash')}</button><button type="button" class="tm-icon-btn tm-more" data-task-more="${esc(t.id)}" title="گزینه‌های بیشتر" aria-label="گزینه‌های بیشتر">${ico('dots')}</button></div></article>`;
+ };
+ const filterCards=()=>{
+  const q=norm(state.query).trim();let shown=0;
+  content.querySelectorAll('.tm-task').forEach(card=>{const hit=!q||(card.dataset.search||'').includes(q);card.hidden=!hit;if(hit)shown++});
+  const empty=$('.tm-search-empty',content);if(empty)empty.hidden=!q||shown>0;
+  const clear=$('[data-tm-search-clear]',content);if(clear)clear.hidden=!q;
+ };
  const renderList=()=>{
   const doc=pdTaskData(),counts={all:doc.tasks.length,open:doc.tasks.filter(t=>t.status==='todo').length,doing:doc.tasks.filter(t=>t.status==='doing').length,done:doc.tasks.filter(t=>t.status==='done').length};
   if(state.filter.startsWith('tab:')&&!doc.tabs.some(t=>t.id===activeTabId()))state.filter='all';
-  let arr=[...doc.tasks].sort(pdTaskSort);if(state.filter==='open')arr=arr.filter(t=>t.status==='todo');else if(state.filter==='doing')arr=arr.filter(t=>t.status==='doing');else if(state.filter==='done')arr=arr.filter(t=>t.status==='done');else if(state.filter.startsWith('tab:'))arr=arr.filter(t=>t.tabId===activeTabId());
-  if(state.query)arr=arr.filter(t=>(t.title+' '+(t.description||'')+' '+(t.assignee||'')).toLowerCase().includes(state.query.toLowerCase()));
-  const statusTabs=[['all','همه'],['open','برای انجام'],['doing','در حال انجام'],['done','انجام‌شده']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${state.filter===k?'true':'false'}" data-tm-filter="${k}" class="${state.filter===k?'on':''}">${l}</button>`).join('');
-  const extraTabs=doc.tabs.map(t=>`<span class="tm-custom-tab"><button type="button" role="tab" aria-selected="${state.filter==='tab:'+t.id?'true':'false'}" data-tm-filter="tab:${esc(t.id)}" class="${state.filter==='tab:'+t.id?'on':''}" title="${esc(t.name)}">${esc(t.name)}</button><button type="button" class="tm-tab-more" data-tm-tab-more="${esc(t.id)}" title="مدیریت تب ${esc(t.name)}" aria-label="مدیریت تب ${esc(t.name)}">${ico('dots')}</button></span>`).join('');
-  main.innerHTML=`<div class="tm-overview"><div><small>کل تسک‌ها</small><b>${pdFa(counts.all)}</b></div><div><small>برای انجام</small><b>${pdFa(counts.open)}</b></div><div><small>در حال انجام</small><b>${pdFa(counts.doing)}</b></div><div><small>تمام‌شده</small><b>${pdFa(counts.done)}</b></div></div><div class="tm-toolbar"><input class="tm-search" placeholder="جستجو در عنوان، توضیحات یا مسئول…" value="${esc(state.query)}"><div class="tm-filters" role="tablist" aria-label="فیلتر و دسته‌بندی تسک‌ها">${statusTabs}${extraTabs}<button type="button" class="tm-add-tab" data-tm-add-tab title="ساخت تب جدید" aria-label="ساخت تب جدید">${ico('plus')}</button></div></div><div class="tm-task-list">${arr.length?arr.map(taskCard).join(''):`<div class="tm-empty">${ico('task')}<b>${state.query?'تسکی مطابق جستجو پیدا نشد':'فعلاً تسکی در این فیلتر نیست'}</b><span>کارهای پروژه را اینجا ثبت کنید یا یک تب اختصاصی برای دسته‌بندی آن‌ها بسازید.</span><button class="btn" data-tm-add>${ico('plus')} ایجاد اولین تسک</button></div>`}</div>`;
+  if(state.filter==='uncat'&&!doc.tasks.some(t=>!doc.tabs.some(x=>x.id===t.tabId)))state.filter='all';
+  let arr=[...doc.tasks].sort(pdTaskSort);
+  if(state.filter==='open')arr=arr.filter(t=>t.status==='todo');
+  else if(state.filter==='doing')arr=arr.filter(t=>t.status==='doing');
+  else if(state.filter==='done')arr=arr.filter(t=>t.status==='done');
+  else if(state.filter==='uncat')arr=arr.filter(t=>!doc.tabs.some(x=>x.id===t.tabId));
+  else if(state.filter.startsWith('tab:'))arr=arr.filter(t=>t.tabId===activeTabId());
+  const q=norm(state.query).trim();
+  const statusTabs=[['all','همه',counts.all],['open','برای انجام',counts.open],['doing','در حال انجام',counts.doing],['done','انجام‌شده',counts.done]].map(([k,l,n])=>`<button type="button" aria-pressed="${state.filter===k?'true':'false'}" data-tm-filter="${k}" class="${state.filter===k?'on':''}"><span>${l}</span><b>${pdFa(n)}</b></button>`).join('');
+  const tabCount=id=>doc.tasks.filter(t=>t.tabId===id).length;
+  const uncat=doc.tasks.filter(t=>!doc.tabs.some(x=>x.id===t.tabId)).length;
+  const catChips=doc.tabs.map(t=>{const color=tabColor(t.id),on=state.filter==='tab:'+t.id;return `<span class="tm-cat ${on?'on':''}" style="--tc:${color}"><button type="button" class="tm-cat-main" data-tm-filter="tab:${esc(t.id)}" aria-pressed="${on?'true':'false'}" title="${esc(t.name)}"><i class="tm-dot"></i><span>${esc(t.name)}</span><b>${pdFa(tabCount(t.id))}</b></button><button type="button" class="tm-cat-more" data-tm-tab-more="${esc(t.id)}" title="مدیریت دستهٔ ${esc(t.name)}" aria-label="مدیریت دستهٔ ${esc(t.name)}">${ico('dots')}</button></span>`}).join('');
+  const uncatChip=uncat?`<span class="tm-cat ${state.filter==='uncat'?'on':''}" style="--tc:#64748b"><button type="button" class="tm-cat-main" data-tm-filter="uncat" aria-pressed="${state.filter==='uncat'?'true':'false'}"><i class="tm-dot"></i><span>بدون دسته</span><b>${pdFa(uncat)}</b></button></span>`:'';
+  const catHint=doc.tabs.length||uncat?'':'<span class="tm-cat-hint">هنوز دسته‌ای نساخته‌اید؛ با «دستهٔ جدید» کارها را مرتب کنید.</span>';
+  const pct=counts.all?Math.round(counts.done/counts.all*100):0;
+  content.innerHTML=`<div class="tm-overview"><div class="tm-stat-total"><small>کل تسک‌ها</small><b>${pdFa(counts.all)}</b></div><div class="tm-stat-open"><small>برای انجام</small><b>${pdFa(counts.open)}</b></div><div class="tm-stat-doing"><small>در حال انجام</small><b>${pdFa(counts.doing)}</b></div><div class="tm-stat-done"><small>انجام‌شده</small><b>${pdFa(counts.done)}</b></div></div><div class="tm-progress" role="progressbar" aria-label="پیشرفت تسک‌ها" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><div class="tm-toolbar"><div class="tm-search-wrap" role="search">${ico('search')}<input class="tm-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="جستجوی تسک…" value="${esc(state.query)}" aria-label="جستجوی تسک"><button type="button" class="tm-search-clear" data-tm-search-clear aria-label="پاک کردن جستجو" title="پاک کردن جستجو"${state.query?'':' hidden'}>×</button></div><div class="tm-status-tabs" role="group" aria-label="فیلتر وضعیت تسک‌ها">${statusTabs}</div></div><div class="tm-cats"><div class="tm-cats-head"><span>${ico('folder')} دسته‌بندی‌ها</span><button type="button" class="tm-cats-add" data-tm-add-tab>${ico('plus')} دستهٔ جدید</button></div><div class="tm-cat-list">${catChips}${uncatChip}${catHint}</div></div><div class="tm-task-list">${arr.length?arr.map(t=>taskCard(t,doc)).join('')+`<div class="tm-empty tm-search-empty" hidden>${ico('search')}<b>تسکی با این جستجو پیدا نشد</b><span>عبارت دیگری را امتحان کنید.</span></div>`:`<div class="tm-empty">${ico('task')}<b>${q?'تسکی با این جستجو پیدا نشد':'این فهرست خالی است'}</b><span>${q?'عبارت جستجو را پاک کنید یا فیلتر دیگری را انتخاب کنید.':'کارهای پروژه را اینجا ثبت کنید یا برای مرتب‌کردن آن‌ها یک دسته بسازید.'}</span>${q?`<button type="button" class="btn g" data-tm-clear-search>پاک کردن جستجو</button>`:`<button type="button" class="btn" data-tm-add>${ico('plus')} ایجاد تسک</button>`}</div>`}</div>`;
+  filterCards();
  };
  const renderCalendar=()=>{
-  const start=new Date(state.month),parts=pdJParts(start),firstDow=(start.getUTCDay()+1)%7,days=[];const tasks=all();
-  for(let i=0;i<42;i++){const d=new Date(start);d.setUTCDate(d.getUTCDate()+i-firstDow);const iso=pdIso(d),jp=pdJParts(d),same=jp.month===parts.month&&jp.year===parts.year,items=tasks.filter(t=>t.dueDate===iso);days.push(`<button class="tm-day ${same?'':'muted'} ${iso===state.selected?'selected':''} ${iso===pdTodayIso()?'today':''}" data-tm-date="${iso}"><span>${pdFa(jp.day)}</span>${items.length?`<i>${pdFa(items.length)}</i>`:''}</button>`)}
+  const doc=pdTaskData(),tasks=doc.tasks,start=new Date(state.month),parts=pdJParts(start),firstDow=(start.getUTCDay()+1)%7,days=[];
+  for(let i=0;i<42;i++){
+   const d=new Date(start);d.setUTCDate(d.getUTCDate()+i-firstDow);
+   const iso=pdIso(d),jp=pdJParts(d),same=jp.month===parts.month&&jp.year===parts.year,items=tasks.filter(t=>t.dueDate===iso);
+   const seen=new Set(),dots=[];
+   items.forEach(t=>{const tab=doc.tabs.find(x=>x.id===t.tabId);const key=tab?tab.id:'none';if(!seen.has(key)&&dots.length<4){seen.add(key);dots.push(tab?tabColor(tab.id):'#94a3b8')}});
+   days.push(`<button type="button" class="tm-day ${same?'':'muted'} ${iso===state.selected?'selected':''} ${iso===pdTodayIso()?'today':''}" data-tm-date="${iso}" aria-pressed="${iso===state.selected?'true':'false'}" aria-label="${pdJalaliLabel(iso)}${items.length?`، ${pdFa(items.length)} تسک`:''}" title="${pdJalaliLabel(iso)}${items.length?` · ${pdFa(items.length)} تسک`:''}"><span>${pdFa(jp.day)}</span>${dots.length?`<span class="tm-day-dots" aria-hidden="true">${dots.map(c=>`<i style="--dc:${c}"></i>`).join('')}</span>`:''}</button>`);
+  }
   const dayTasks=tasks.filter(t=>t.dueDate===state.selected).sort(pdTaskSort);
-  main.innerHTML=`<div class="tm-calendar-bar"><button data-tm-month="-1" title="ماه قبل">‹</button><b>${PD_MONTHS[parts.month-1]} ${pdFa(parts.year)}</b><button data-tm-month="1" title="ماه بعد">›</button><button class="tm-today" data-tm-today>امروز</button></div><div class="tm-calendar-grid"><div class="tm-weekdays">${PD_WEEKDAYS.map(x=>`<span>${x}</span>`).join('')}</div><div class="tm-days">${days.join('')}</div></div><div class="tm-day-agenda"><div class="tm-agenda-head"><div><small>برنامهٔ روز انتخاب‌شده</small><b>${pdJalaliLabel(state.selected)}</b></div><button class="btn" data-tm-add-due>${ico('plus')} افزودن تسک برای این روز</button></div><div class="tm-task-list">${dayTasks.length?dayTasks.map(taskCard).join(''):`<div class="tm-empty compact">برای این روز تسکی ثبت نشده است.</div>`}</div></div>`;
+  content.innerHTML=`<div class="tm-calendar-bar"><button type="button" data-tm-month="-1" title="ماه قبل" aria-label="ماه قبل">‹</button><b>${PD_MONTHS[parts.month-1]} ${pdFa(parts.year)}</b><button type="button" data-tm-month="1" title="ماه بعد" aria-label="ماه بعد">›</button><button type="button" class="tm-today" data-tm-today>امروز</button></div><div class="tm-calendar-grid"><div class="tm-weekdays">${PD_WEEKDAYS.map(x=>`<span>${x}</span>`).join('')}</div><div class="tm-days">${days.join('')}</div></div><div class="tm-day-agenda"><div class="tm-agenda-head"><div><small>برنامهٔ روز انتخاب‌شده</small><b>${pdJalaliLabel(state.selected)}</b></div><button type="button" class="btn" data-tm-add-due>${ico('plus')} افزودن تسک برای این روز</button></div><div class="tm-task-list">${dayTasks.length?dayTasks.map(t=>taskCard(t,doc)).join(''):`<div class="tm-empty compact">${ico('calendar')}<span>برای این روز تسکی ثبت نشده است.</span><button type="button" class="btn g" data-tm-add-due>${ico('plus')} افزودن تسک</button></div>`}</div></div>`;
  };
- const render=()=>{w.el.querySelectorAll('[data-tm-view]').forEach(b=>b.classList.toggle('on',b.dataset.tmView===state.view));if(state.view==='calendar')renderCalendar();else renderList()};
- w.render=render;w.createTask=seed=>{state.view='list';if(seed?.tabId)state.filter='tab:'+seed.tabId;render();openForm(seed||{},null)};
+ const render=()=>{
+  w.el.querySelectorAll('[data-tm-view]').forEach(b=>{const on=b.dataset.tmView===state.view;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});
+  if(state.view==='calendar')renderCalendar();else renderList();
+ };
+ w.render=render;
+ w.createTask=seed=>{state.view='list';if(seed?.tabId)state.filter='tab:'+seed.tabId;render();openForm(seed||{},null)};
+ w.beforeClose=()=>{hideToast();document.querySelectorAll('.tm-form-backdrop').forEach(el=>el.remove())};
  main.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.matches('[data-tm-add]')){openForm({});return}
   if(b.matches('[data-tm-add-tab]')){addTab();return}
+  if(b.matches('[data-tm-search-clear]')){state.query='';const s=$('.tm-search',main);if(s)s.value='';filterCards();main.querySelector('.tm-search')?.focus();return}
+  if(b.matches('[data-tm-clear-search]')){state.query='';render();$('.tm-search',main)?.focus();return}
   if(b.dataset.tmTabMore){openTabMenu(b,b.dataset.tmTabMore);return}
-  if(b.dataset.tmFilter){state.filter=b.dataset.tmFilter;render();return}
+  if(b.dataset.tmFilter){state.filter=b.dataset.tmFilter;main.scrollTop=0;render();return}
   if(b.matches('[data-tm-add-due]')){openForm({dueDate:state.selected});return}
   if(b.dataset.tmDate){state.selected=b.dataset.tmDate;render();return}
   if(b.dataset.tmMonth){state.month=pdShiftMonth(state.month,Number(b.dataset.tmMonth));render();return}
   if(b.matches('[data-tm-today]')){state.month=pdMonthFirst(pdDateFromIso(pdTodayIso()));state.selected=pdTodayIso();render();return}
-  if(b.dataset.taskToggle){const d=pdTaskData(),t=d.tasks.find(x=>x.id===b.dataset.taskToggle);if(t){t.status=t.status==='done'?'todo':'done';t.updatedAt=Date.now();t.updatedBy=pdUser();pdSaveTasks(d);render()}return}
-  if(b.dataset.taskPin){const d=pdTaskData(),t=d.tasks.find(x=>x.id===b.dataset.taskPin);if(t){t.pinned=!t.pinned;t.updatedAt=Date.now();t.updatedBy=pdUser();pdSaveTasks(d);render();toast(t.pinned?'تسک پین شد':'پین تسک برداشته شد')}return}
+  if(b.dataset.taskToggle){const d=pdTaskData(),t=d.tasks.find(x=>x.id===b.dataset.taskToggle);if(t){t.status=t.status==='done'?'todo':'done';t.updatedAt=Date.now();t.updatedBy=pdUser();pdSaveTasks(d);if(navigator.vibrate)navigator.vibrate(8);render()}return}
+  if(b.dataset.taskPin){togglePin(b.dataset.taskPin);return}
+  if(b.dataset.taskMore){
+   const id=b.dataset.taskMore,d=pdTaskData(),t=d.tasks.find(x=>x.id===id);if(!t)return;const r=b.getBoundingClientRect();
+   menu(r.left,r.bottom+4,[{i:'pin-task',t:t.pinned?'برداشتن پین':'پین کردن تسک',f:()=>togglePin(id)},{i:'edit',t:'ویرایش تسک',f:()=>openForm({},id)},'-',{i:'trash',t:'حذف تسک',r:1,f:()=>deleteTask(id)}]);
+   return;
+  }
   if(b.dataset.taskEdit){openForm({},b.dataset.taskEdit);return}
-  if(b.dataset.taskDelete){const id=b.dataset.taskDelete;if(await dlg('حذف تسک',{msg:'این تسک از فهرست حذف شود؟ حذف در فضای مشترک نیز همگام می‌شود.',ok:'حذف',danger:1})){const d=pdTaskData(),now=Date.now();d.tasks=d.tasks.filter(t=>t.id!==id);d.deleted=[...d.deleted.filter(x=>x.id!==id),{id,deletedAt:now,deletedBy:pdUser()}];pdSaveTasks(d);render();toast('تسک حذف شد')}return}
+  if(b.dataset.taskDelete){deleteTask(b.dataset.taskDelete);return}
  });
- main.addEventListener('input',e=>{if(e.target.matches('.tm-search')){state.query=e.target.value;const cursor=e.target.selectionStart;render();const i=$('.tm-search',main);i?.focus();if(i)i.setSelectionRange(cursor,cursor)}});
- w.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||main.contains(b))return;if(b.matches('[data-tm-add]')){openForm({});return}if(b.matches('[data-tm-view]')){state.view=b.dataset.tmView;render()}});
+ main.addEventListener('input',e=>{if(e.target.matches('.tm-search')){state.query=e.target.value;filterCards()}});
+ w.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||main.contains(b)||b.closest('.tm-form'))return;if(b.matches('[data-tm-add]')){openForm({});return}if(b.matches('[data-tm-view]')){state.view=b.dataset.tmView;main.scrollTop=0;render()}});
  render();return w;
 }
 

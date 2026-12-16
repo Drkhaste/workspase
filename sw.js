@@ -1,6 +1,6 @@
 // PairDesk PWA — caches only app-shell files hosted by this GitHub Pages site.
 const CACHE_PREFIX='pairdesk-';
-const V='pairdesk-v8';
+const V='pairdesk-v9';
 const SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(CACHE_PREFIX)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
