@@ -288,8 +288,10 @@ button,.di{touch-action:manipulation}
 }
 .pd-header-brand{
  justify-self:start;min-width:0;padding:0;color:var(--tx);
- display:flex;flex-direction:column;gap:2px;line-height:1.25;white-space:nowrap;
+ display:flex;flex-direction:row;align-items:center;gap:9px;line-height:1.25;white-space:nowrap;
 }
+.pd-brand-mark{width:39px;height:39px;display:block;flex:none;object-fit:contain;padding:5px;border-radius:12px;background:#0b1631;border:1px solid rgba(43,212,199,.24);box-shadow:0 3px 11px rgba(11,22,49,.16)}
+.pd-brand-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pd-header-brand strong{font-size:14px;font-weight:850;letter-spacing:-.25px}
 .pd-header-brand small{font-size:10px;font-weight:500;color:var(--tx2);letter-spacing:0}
 .pd-date{
@@ -719,6 +721,73 @@ body.tm-focused #pd-new-task{display:none}
  .tm-cat-main{max-width:122px}
  .tm-form-grid{grid-template-columns:1fr}
 }
+
+/* ===== PairDesk: checklist + Kanban ===== */
+.tm-subtasks-editor{border:1px solid var(--bd);background:var(--bg2);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:9px}
+.tm-subtasks-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm-subtasks-head b{font-size:12px;color:var(--tx)}
+.tm-subtasks-head small{font-size:10px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.tm-subtask-add-row{display:flex;gap:7px;align-items:center}
+.tm-subtask-add-row input{min-width:0;flex:1;height:36px}
+.tm-subtask-add-row .btn{height:36px;flex:none;padding:0 10px;font-size:11px}
+.tm-subtask-editor-list{display:flex;flex-direction:column;gap:5px}
+.tm-subtask-row{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border:1px solid var(--bd);border-radius:9px;background:var(--bg)}
+.tm-form .tm-subtask-row input[type=checkbox]{appearance:auto;width:17px;height:17px;flex:none;margin:0;padding:0;accent-color:var(--ac)}
+.tm-form .tm-subtask-row input[type=text]{min-width:0;flex:1;border:0;background:transparent;padding:5px 2px;font-size:12px;box-shadow:none}
+.tm-subtask-row input[type=checkbox]:checked+input{color:var(--tx2);text-decoration:line-through}
+.tm-subtask-row button{width:25px;height:25px;flex:none;border:0;border-radius:7px;background:transparent;color:var(--tx2);font-size:18px;cursor:pointer}
+.tm-subtask-row button:hover{background:var(--bg2);color:var(--red)}
+.tm-subtask-empty{padding:7px 3px;color:var(--tx2);font-size:10.5px;text-align:center}
+.tm-task-progress{display:flex;align-items:center;gap:8px;max-width:210px;margin-top:6px;color:var(--tx2);font-size:9.5px}
+.tm-task-progress>span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tm-task-progress .ic{width:12px;height:12px}
+.tm-task-progress>i{height:5px;flex:1;min-width:34px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.tm-task-progress>i>b{display:block;height:100%;border-radius:inherit;background:var(--ac)}
+.tm-board-toolbar{max-width:1250px;margin:0 auto 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tm-board-toolbar .tm-search-wrap{flex:1;min-width:210px;max-width:350px}
+.tm-board-hint{color:var(--tx2);font-size:10px;white-space:nowrap}
+.tm-board-cats{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin;padding:2px 1px 5px}
+.tm-board-cat{height:29px;display:inline-flex;align-items:center;gap:6px;flex:none;padding:0 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg2);color:var(--tx2);font:inherit;font-size:10.5px;white-space:nowrap;cursor:pointer}
+.tm-board-cat i{width:7px;height:7px;border-radius:50%;background:var(--tc,var(--ac));flex:none}
+.tm-board-cat.on{border-color:color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--acbg);color:var(--ac);font-weight:700}
+.tm-kanban{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start;direction:rtl}
+.tm-kanban-column{min-width:0;overflow:hidden;border:1px solid var(--bd);border-radius:13px;background:var(--bg2);transition:border-color .15s,background .15s,box-shadow .15s}
+.tm-kanban-column.drag-over{border-color:var(--ac);background:var(--acbg);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 17%,transparent)}
+.tm-kanban-head{height:44px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd)}
+.tm-kanban-head>div{display:flex;align-items:center;gap:8px;font-size:12px}
+.tm-kanban-head>div i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.tm-kanban-column.st-todo .tm-kanban-head>div i{background:#d97706}.tm-kanban-column.st-doing .tm-kanban-head>div i{background:#2563eb}.tm-kanban-column.st-done .tm-kanban-head>div i{background:#16a34a}
+.tm-kanban-count{min-width:23px;height:22px;padding:0 6px;border-radius:7px;display:grid;place-items:center;background:var(--bg);color:var(--tx2);font-size:10px;font-variant-numeric:tabular-nums}
+.tm-kanban-dropzone{min-height:180px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.tm-kanban-dropzone .tm-task{background:var(--bg);align-items:flex-start;gap:7px;padding:9px;border-radius:10px;cursor:grab}
+.tm-kanban-dropzone .tm-task:active{cursor:grabbing}
+.tm-kanban-dropzone .tm-task-body{min-width:0}
+.tm-kanban-dropzone .tm-task-title{font-size:11.5px}
+.tm-kanban-dropzone .tm-task-meta{gap:4px 7px;font-size:9px}
+.tm-kanban-dropzone .tm-task-meta .ic{width:10px;height:10px}
+.tm-kanban-dropzone .tm-check{width:21px;height:21px;border-radius:7px}
+.tm-kanban-dropzone .tm-check .ic{width:13px;height:13px}
+.tm-kanban-dropzone .tm-actions{gap:1px;align-items:center}
+.tm-kanban-dropzone .tm-icon-btn{width:25px;height:25px}
+.tm-kanban-dropzone .tm-icon-btn .ic{width:14px;height:14px}
+.tm-board-card.is-dragging{opacity:.42;transform:scale(.985)}
+.tm-board-move{max-width:94px;height:26px;padding:0 4px;border:1px solid var(--bd);border-radius:7px;background:var(--bg2);color:var(--tx2);font:inherit;font-size:9px;cursor:pointer}
+.tm-kanban-empty{min-height:90px;display:grid;place-items:center;border:1px dashed var(--bd);border-radius:9px;color:var(--tx2);font-size:10.5px;text-align:center;padding:12px}
+.tm-kanban-empty[hidden]{display:none}
+@media(max-width:900px){.tm-kanban{grid-template-columns:repeat(3,minmax(245px,1fr));overflow-x:auto;padding-bottom:8px;overscroll-behavior-x:contain}}
+@media(max-width:760px){
+ .tm-board-toolbar{display:grid;grid-template-columns:1fr;gap:7px}
+ .tm-board-toolbar .tm-search-wrap{max-width:none;min-width:0;width:100%}
+ .tm-board-hint{white-space:normal}
+ .tm-board-cats{width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+ .tm-kanban{grid-template-columns:repeat(3,minmax(260px,82vw));gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 1px 10px}
+ .tm-kanban-column{scroll-snap-align:start}
+ .tm-kanban-dropzone{min-height:145px}
+ .tm-kanban-dropzone .tm-task{padding:9px}
+ .tm-board-move{max-width:86px;height:27px;font-size:9px}
+ .tm-task-progress{max-width:190px}
+}
+
 </style>
 </head>
 <body>
@@ -837,7 +906,7 @@ body.tm-focused #pd-new-task{display:none}
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3.5h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5 5.7 2 2 0 0 1 7 3.5z"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></symbol>
 <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="4.6" width="13" height="16.4" rx="2.2"/><rect x="9" y="3" width="6" height="3.4" rx="1"/><path d="M9 13.5l2.4 2.4 4.2-4.6"/></symbol>
-<symbol id="i-checklist" viewBox="0 0 24 24"><path d="M4 6.5l1.5 1.5 2.7-3M4 12.5l1.5 1.5 2.7-3M4 18.5l1.5 1.5 2.7-3M11.5 7h9M11.5 13h9M11.5 19h9"/></symbol>
+<symbol id="i-checklist" viewBox="0 0 24 24"><path d="M4 6.5l1.5 1.5 2.7-3M4 12.5l1.5 1.5 2.7-3M4 18.5l1.5 1.5 2.7-3M11.5 7h9M11.5 13h9M11.5 19h9"/></symbol><symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v10"/></symbol>
 <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2.2 4.5 5.4 4.5 9l-2 3.5h-5L7.5 12c0-3.6 1.5-6.8 4.5-9z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M7.5 12L5 15v3l3-1.5M16.5 12l2.5 3v3l-3-1.5M10.5 18.6L12 21l1.5-2.4"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5l8 4.2v8.6l-8 4.2-8-4.2V7.7zM4.2 7.8L12 12l7.8-4.2M12 12v8.5"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4.5h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13.6V17M8.5 20.5h7M9.7 17h4.6v3.5H9.7z"/></symbol>
@@ -875,7 +944,7 @@ body.tm-focused #pd-new-task{display:none}
 
 <div id="desk"><div id="wallpaper-layer" aria-hidden="true"></div></div>
 <div id="mb">
- <div class="pd-header-brand" dir="rtl"><strong>دکتر خسته</strong><small>فضای کاری مشترک</small></div>
+ <div class="pd-header-brand" dir="rtl"><img class="pd-brand-mark" src="pairdesk-mark-light.png" alt="" width="40" height="40"><span class="pd-brand-copy"><strong>دکتر خسته</strong><small>فضای کاری مشترک</small></span></div>
  <div class="pd-date" dir="rtl"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span id="clk"></span></div>
  <div class="pd-header-start">
   <button type="button" class="pd-new-task" id="pd-new-task" aria-label="ایجاد تسک جدید" title="ایجاد تسک جدید"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -1293,6 +1362,7 @@ function pdShiftMonth(first,delta){const d=new Date(first);d.setUTCDate(d.getUTC
 function pdTodayIso(){return pdIso(new Date(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())))}
 const pdUser=()=>String(ls('pd_identity')||'همکار').trim()||'همکار';
 const pdTaskId=()=>'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+const pdSubtaskId=()=>'sub-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
 function pdTaskData(){
  let d;try{d=JSON.parse(S.files[WORKSPACE_TASKS_PATH]?.c||'null')}catch(e){}
  if(!d||d.schema!=='pairdesk.tasks'||d.version!==1||!Array.isArray(d.tasks))d={schema:'pairdesk.tasks',version:1,updatedAt:Date.now(),tasks:[],deleted:[],tabs:[],deletedTabs:[]};
@@ -1311,7 +1381,7 @@ const pdPriorityLabel=p=>p==='high'?'زیاد':p==='low'?'کم':'معمولی';
 function pdTaskDueText(t){if(!t.dueDate)return'بدون موعد';const today=pdTodayIso();if(t.dueDate===today)return'امروز';if(t.dueDate<today)return'گذشته · '+pdJalaliLabel(t.dueDate);return pdJalaliLabel(t.dueDate)}
 function pdTaskSort(a,b){if(!!a.pinned!==!!b.pinned)return a.pinned?-1:1;if(a.status==='done'&&b.status!=='done')return 1;if(b.status==='done'&&a.status!=='done')return-1;const ad=a.dueDate||'9999-99-99',bd=b.dueDate||'9999-99-99';if(ad!==bd)return ad.localeCompare(bd);return Number(b.updatedAt||0)-Number(a.updatedAt||0)}
 function openTaskManager(){
- const w=makeWin('tm',`<div class="hb"><div class="tm-head-actions"><div class="tm-switch" role="tablist" aria-label="نمای تسک‌ها"><button type="button" role="tab" data-tm-view="list" class="on" aria-selected="true">${ico('list')}<span>فهرست</span></button><button type="button" role="tab" data-tm-view="calendar" aria-selected="false">${ico('calendar')}<span>تقویم</span></button></div><button type="button" class="tm-add-icon" data-tm-add title="تسک جدید" aria-label="ایجاد تسک جدید">${ico('plus')}</button></div></div><div class="tm-main"><div class="tm-content"></div></div>`,'tm');
+ const w=makeWin('tm',`<div class="hb"><div class="tm-head-actions"><div class="tm-switch" role="tablist" aria-label="نمای تسک‌ها"><button type="button" role="tab" data-tm-view="list" class="on" aria-selected="true">${ico('list')}<span>فهرست</span></button><button type="button" role="tab" data-tm-view="board" aria-selected="false">${ico('kanban')}<span>برد</span></button><button type="button" role="tab" data-tm-view="calendar" aria-selected="false">${ico('calendar')}<span>تقویم</span></button></div><button type="button" class="tm-add-icon" data-tm-add title="تسک جدید" aria-label="ایجاد تسک جدید">${ico('plus')}</button></div></div><div class="tm-main"><div class="tm-content"></div></div>`,'tm');
  $('.hb',w.el).classList.add('tm-hb');
  const main=$('.tm-main',w.el),content=$('.tm-content',main);
  const state={view:'list',filter:'open',query:'',month:pdMonthFirst(pdDateFromIso(pdTodayIso())),selected:pdTodayIso()};
@@ -1359,6 +1429,12 @@ function openTaskManager(){
   doc.deleted=[...doc.deleted.filter(x=>x.id!==id),{id,deletedAt:now,deletedBy:pdUser()}];
   pdSaveTasks(doc);render();toast('تسک حذف شد');
  };
+ const moveTaskStatus=(id,status)=>{
+  if(!['todo','doing','done'].includes(status))return;
+  const doc=pdTaskData(),task=doc.tasks.find(t=>t.id===id);if(!task||task.status===status)return;
+  task.status=status;task.updatedAt=Date.now();task.updatedBy=pdUser();pdSaveTasks(doc);render();
+  if(navigator.vibrate)navigator.vibrate(8);toast('وضعیت تسک به «'+pdStatusLabel(status)+'» تغییر کرد');
+ };
  const openForm=(seed={},editId=null)=>{
   hideToast();
   document.querySelectorAll('.tm-form-backdrop').forEach(el=>el.remove());
@@ -1369,6 +1445,7 @@ function openTaskManager(){
    <div class="tm-form-status" role="status" aria-live="polite" hidden></div>
    <label>عنوان تسک<input name="title" maxlength="180" value="${esc(v.title||'')}" placeholder="مثلاً پیاده‌سازی صفحه ورود" autocomplete="off"></label>
    <label>توضیحات<textarea name="description" rows="3" placeholder="جزئیات، لینک‌ها یا نکات لازم…">${esc(v.description||'')}</textarea></label>
+   <section class="tm-subtasks-editor" aria-label="زیرکارهای تسک"><div class="tm-subtasks-head"><b>چک‌لیست زیرکارها</b><small data-subtask-progress>۰ از ۰ انجام‌شده</small></div><div class="tm-subtask-add-row"><input type="text" data-subtask-new maxlength="180" placeholder="افزودن زیرکار…" autocomplete="off"><button type="button" class="btn g" data-subtask-add>${ico('plus')} افزودن</button></div><div class="tm-subtask-editor-list" data-subtask-editor-list></div></section>
    <div class="tm-form-grid"><div class="tm-date-field"><label for="tm-due">موعد (شمسی)</label><span class="tm-date-control"><input id="tm-due" name="due" value="${esc(v.dueDate?pdJalaliLabel(v.dueDate):'')}" placeholder="انتخاب تاریخ" inputmode="none" readonly aria-haspopup="dialog" aria-expanded="false">${ico('calendar')}</span><input type="hidden" name="dueIso" value="${esc(v.dueDate||'')}"><div class="tm-date-popover" role="dialog" aria-label="انتخاب تاریخ شمسی" hidden></div></div>
    <div class="tm-date-field"><div class="tm-label-row"><label for="tm-tab">دسته‌بندی</label><button type="button" class="tm-inline-add" data-tm-form-tab>${ico('plus')} دسته</button></div><select id="tm-tab" name="tabId"><option value="">بدون دسته</option>${formTabs.map(t=>`<option value="${esc(t.id)}"${t.id===initialTab?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
    <label>وضعیت<select name="status"><option value="todo"${(v.status||'todo')==='todo'?' selected':''}>برای انجام</option><option value="doing"${v.status==='doing'?' selected':''}>در حال انجام</option><option value="done"${v.status==='done'?' selected':''}>انجام‌شده</option></select></label>
@@ -1379,6 +1456,17 @@ function openTaskManager(){
   const form=$('.tm-form',box),titleInput=$('input[name=title]',form),statusBox=$('.tm-form-status',form);
   const dateInput=$('input[name=due]',form),dateIsoInput=$('input[name=dueIso]',form),datePicker=$('.tm-date-popover',form),tabSelect=$('select[name=tabId]',form);
   let pickerMonth=pdMonthFirst(pdDateFromIso(dateIsoInput.value||pdTodayIso())),submitNext=false,flashTimer=0;
+  let subtasks=(Array.isArray(v.subtasks)?v.subtasks:[]).filter(x=>x&&typeof x==='object').map(x=>({id:String(x.id||pdSubtaskId()),text:String(x.text||''),done:!!x.done})).filter(x=>x.text.trim());
+  const renderSubtaskEditor=()=>{
+   const list=$('[data-subtask-editor-list]',form),progress=$('[data-subtask-progress]',form);if(!list||!progress)return;
+   const done=subtasks.filter(x=>x.done).length;progress.textContent=`${pdFa(done)} از ${pdFa(subtasks.length)} انجام‌شده`;
+   list.innerHTML=subtasks.length?subtasks.map(x=>`<div class="tm-subtask-row" data-subtask-row="${esc(x.id)}"><input type="checkbox" data-subtask-done="${esc(x.id)}" aria-label="انجام شد" ${x.done?'checked':''}><input type="text" data-subtask-text="${esc(x.id)}" maxlength="180" value="${esc(x.text)}" aria-label="متن زیرکار"><button type="button" data-subtask-remove="${esc(x.id)}" title="حذف زیرکار" aria-label="حذف زیرکار">×</button></div>`).join(''):'<div class="tm-subtask-empty">هنوز زیرکاری اضافه نشده است.</div>';
+  };
+  const addSubtask=()=>{
+   const input=$('[data-subtask-new]',form),text=String(input?.value||'').trim();if(!text){input?.focus();return}
+   subtasks.push({id:pdSubtaskId(),text,done:false});input.value='';renderSubtaskEditor();input.focus();
+  };
+  renderSubtaskEditor();
   const flash=(msg,kind='ok')=>{
    if(!statusBox)return;statusBox.textContent=msg;statusBox.hidden=false;statusBox.classList.toggle('err',kind==='err');
    clearTimeout(flashTimer);flashTimer=setTimeout(()=>{statusBox.hidden=true},4200);
@@ -1418,9 +1506,15 @@ function openTaskManager(){
     })();
     return;
    }
+   if(e.target.closest('[data-subtask-add]')){e.preventDefault();addSubtask();return}
+   const removeSubtask=e.target.closest('[data-subtask-remove]');if(removeSubtask){subtasks=subtasks.filter(x=>x.id!==removeSubtask.dataset.subtaskRemove);renderSubtaskEditor();return}
    if(e.target.closest('[data-tm-save-next]')){e.preventDefault();submitNext=true;if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));return}
   });
-  form.addEventListener('keydown',e=>{if(e.key==='Escape'&&!datePicker.hidden){closeDatePicker();e.stopPropagation()}});
+  form.addEventListener('change',e=>{
+   const done=e.target.closest('[data-subtask-done]');if(done){const item=subtasks.find(x=>x.id===done.dataset.subtaskDone);if(item){item.done=done.checked;renderSubtaskEditor()}return}
+   const text=e.target.closest('[data-subtask-text]');if(text){const item=subtasks.find(x=>x.id===text.dataset.subtaskText);if(item)item.text=text.value.trim();return}
+  });
+  form.addEventListener('keydown',e=>{if(e.key==='Escape'&&!datePicker.hidden){closeDatePicker();e.stopPropagation();return}if(e.key==='Enter'&&e.target.matches('[data-subtask-new]')){e.preventDefault();addSubtask()}});
   box.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&datePicker.hidden){e.stopPropagation();box.remove();return}
    if(e.key==='Tab'){
@@ -1443,7 +1537,8 @@ function openTaskManager(){
    const dueDate=dateRaw&&/^\d{4}-\d{2}-\d{2}$/.test(dateIso)&&pdJalaliLabel(dateIso)===dateRaw?dateIso:null;
    if(dateRaw&&!dueDate){flash('تاریخ انتخاب‌شده معتبر نیست؛ دوباره از تقویم انتخاب کنید.','err');return}
    const now=Date.now(),doc=pdTaskData(),old=doc.tasks.find(t=>t.id===editId),tabId=String(fd.get('tabId')||'');const validTab=doc.tabs.some(t=>t.id===tabId)?tabId:'';
-   const task={...(old||{}),id:old?.id||pdTaskId(),title,description:String(fd.get('description')||'').trim(),dueDate,status:String(fd.get('status')||'todo'),priority:String(fd.get('priority')||'normal'),assignee:String(fd.get('assignee')||pdUser()).trim()||pdUser(),tabId:validTab,pinned:!!old?.pinned,createdAt:old?.createdAt||now,createdBy:old?.createdBy||pdUser(),updatedAt:now,updatedBy:pdUser()};
+   const submittedSubtasks=subtasks.map(item=>{const row=[...form.querySelectorAll('.tm-subtask-row')].find(el=>el.dataset.subtaskRow===item.id);return{...item,text:String($('[data-subtask-text]',row)?.value??item.text).trim(),done:!!$('[data-subtask-done]',row)?.checked}}).filter(item=>item.text);
+   const task={...(old||{}),id:old?.id||pdTaskId(),title,description:String(fd.get('description')||'').trim(),dueDate,status:String(fd.get('status')||'todo'),priority:String(fd.get('priority')||'normal'),assignee:String(fd.get('assignee')||pdUser()).trim()||pdUser(),tabId:validTab,pinned:!!old?.pinned,subtasks:submittedSubtasks,createdAt:old?.createdAt||now,createdBy:old?.createdBy||pdUser(),updatedAt:now,updatedBy:pdUser()};
    doc.tasks=doc.tasks.filter(t=>t.id!==task.id);doc.tasks.push(task);doc.deleted=doc.deleted.filter(x=>x.id!==task.id);pdSaveTasks(doc);
    if(!old){
     const hidden=state.filter==='open'&&task.status!=='todo'||state.filter==='doing'&&task.status!=='doing'||state.filter==='done'&&task.status!=='done'||state.filter==='uncat'&&!!task.tabId||state.filter.startsWith('tab:')&&task.tabId!==activeTabId();
@@ -1454,6 +1549,7 @@ function openTaskManager(){
    if(next){
     render();
     const nextTitle=$('input[name=title]',form);if(nextTitle)nextTitle.value='';const nextDesc=$('textarea[name=description]',form);if(nextDesc)nextDesc.value='';
+    subtasks=[];renderSubtaskEditor();
     closeDatePicker();flash(`تسک «${title}» ساخته شد. تسک بعدی را وارد کنید.`);
     if(navigator.vibrate)navigator.vibrate(10);
     form.scrollTop=0;if(nextTitle)nextTitle.focus({preventScroll:true});
@@ -1463,19 +1559,25 @@ function openTaskManager(){
    }
   });
  };
- const taskCard=(t,doc)=>{
+ const taskCard=(t,doc,opts={})=>{
   const tab=doc.tabs.find(x=>x.id===t.tabId);const color=tab?tabColor(tab.id):'';const done=t.status==='done';
   const overdue=!done&&t.dueDate&&t.dueDate<pdTodayIso(),today=!done&&t.dueDate===pdTodayIso();
   const stCls=done?'st-done':t.status==='doing'?'st-doing':'st-todo';
+  const statusMeta=opts.board?'':`<span class="tm-status ${stCls}">${pdStatusLabel(t.status)}</span>`;
   const prio=t.priority&&t.priority!=='normal'?`<span class="tm-priority ${esc(t.priority)}">${pdPriorityLabel(t.priority)}</span>`:'';
-  const search=norm(t.title+' '+(t.description||'')+' '+(t.assignee||'')+' '+(tab?.name||''));
-  return `<article class="tm-task ${done?'is-done':''} ${t.pinned?'is-pinned':''}" data-task="${esc(t.id)}" data-search="${esc(search)}" style="${color?`--tc:${color}`:''}"><button type="button" class="tm-check ${done?'on':''}" data-task-toggle="${esc(t.id)}" title="${done?'بازگرداندن به انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" aria-label="${done?'بازگرداندن به انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" aria-pressed="${done?'true':'false'}">${done?ico('check'):''}</button><div class="tm-task-body"><div class="tm-title-row"><div class="tm-task-title">${esc(t.title)}</div>${prio}</div>${t.description?`<p>${esc(qnExcerpt(t.description,46))}</p>`:''}<div class="tm-task-meta"><span class="${overdue?'tm-due-overdue':today?'tm-due-today':''}">${ico('calendar')} ${pdTaskDueText(t)}</span><span>${ico('users')} ${esc(t.assignee||'بدون مسئول')}</span><span class="tm-status ${stCls}">${pdStatusLabel(t.status)}</span>${tab?`<span class="tm-tab-label" style="--tc:${color}"><i class="tm-dot"></i>${esc(tab.name)}</span>`:''}</div></div><div class="tm-actions"><button type="button" class="tm-icon-btn tm-pin-btn tm-act ${t.pinned?'on':''}" data-task-pin="${esc(t.id)}" title="${t.pinned?'برداشتن پین':'پین کردن تسک'}" aria-label="${t.pinned?'برداشتن پین':'پین کردن تسک'}">${ico('pin-task')}</button><button type="button" class="tm-icon-btn tm-act" data-task-edit="${esc(t.id)}" title="ویرایش" aria-label="ویرایش تسک">${ico('edit')}</button><button type="button" class="tm-icon-btn danger tm-act" data-task-delete="${esc(t.id)}" title="حذف" aria-label="حذف تسک">${ico('trash')}</button><button type="button" class="tm-icon-btn tm-more" data-task-more="${esc(t.id)}" title="گزینه‌های بیشتر" aria-label="گزینه‌های بیشتر">${ico('dots')}</button></div></article>`;
+  const subitems=Array.isArray(t.subtasks)?t.subtasks:[],subDone=subitems.filter(x=>x&&x.done).length,subTotal=subitems.length,subPct=subTotal?Math.round(subDone/subTotal*100):0;
+  const subProgress=subTotal?`<div class="tm-task-progress" role="progressbar" aria-label="پیشرفت زیرکارها" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${subPct}"><span>${ico('checklist')} ${pdFa(subDone)} از ${pdFa(subTotal)} زیرکار</span><i><b style="width:${subPct}%"></b></i></div>`:'';
+  const moveControl=opts.board?`<select class="tm-board-move" data-board-move="${esc(t.id)}" aria-label="انتقال وضعیت ${esc(t.title)}"><option value="todo"${t.status==='todo'?' selected':''}>برای انجام</option><option value="doing"${t.status==='doing'?' selected':''}>در حال انجام</option><option value="done"${t.status==='done'?' selected':''}>انجام‌شده</option></select>`:'';
+  const search=norm(t.title+' '+(t.description||'')+' '+(t.assignee||'')+' '+(tab?.name||'')+' '+subitems.map(x=>x?.text||'').join(' '));
+  return `<article class="tm-task ${done?'is-done':''} ${t.pinned?'is-pinned':''} ${opts.board?'tm-board-card':''}" ${opts.board?'draggable="true"':''} data-task="${esc(t.id)}" data-search="${esc(search)}" style="${color?`--tc:${color}`:''}"><button type="button" class="tm-check ${done?'on':''}" data-task-toggle="${esc(t.id)}" title="${done?'بازگرداندن به انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" aria-label="${done?'بازگرداندن به انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" aria-pressed="${done?'true':'false'}">${done?ico('check'):''}</button><div class="tm-task-body"><div class="tm-title-row"><div class="tm-task-title">${esc(t.title)}</div>${prio}</div>${t.description?`<p>${esc(qnExcerpt(t.description,46))}</p>`:''}<div class="tm-task-meta"><span class="${overdue?'tm-due-overdue':today?'tm-due-today':''}">${ico('calendar')} ${pdTaskDueText(t)}</span><span>${ico('users')} ${esc(t.assignee||'بدون مسئول')}</span>${statusMeta}${tab?`<span class="tm-tab-label" style="--tc:${color}"><i class="tm-dot"></i>${esc(tab.name)}</span>`:''}</div>${subProgress}</div><div class="tm-actions">${moveControl}<button type="button" class="tm-icon-btn tm-pin-btn tm-act ${t.pinned?'on':''}" data-task-pin="${esc(t.id)}" title="${t.pinned?'برداشتن پین':'پین کردن تسک'}" aria-label="${t.pinned?'برداشتن پین':'پین کردن تسک'}">${ico('pin-task')}</button><button type="button" class="tm-icon-btn tm-act" data-task-edit="${esc(t.id)}" title="ویرایش" aria-label="ویرایش تسک">${ico('edit')}</button><button type="button" class="tm-icon-btn danger tm-act" data-task-delete="${esc(t.id)}" title="حذف" aria-label="حذف تسک">${ico('trash')}</button><button type="button" class="tm-icon-btn tm-more" data-task-more="${esc(t.id)}" title="گزینه‌های بیشتر" aria-label="گزینه‌های بیشتر">${ico('dots')}</button></div></article>`;
  };
  const filterCards=()=>{
   const q=norm(state.query).trim();let shown=0;
   content.querySelectorAll('.tm-task').forEach(card=>{const hit=!q||(card.dataset.search||'').includes(q);card.hidden=!hit;if(hit)shown++});
   const empty=$('.tm-search-empty',content);if(empty)empty.hidden=!q||shown>0;
   const clear=$('[data-tm-search-clear]',content);if(clear)clear.hidden=!q;
+  content.querySelectorAll('.tm-kanban-column').forEach(column=>{const visible=[...column.querySelectorAll('.tm-task')].filter(card=>!card.hidden).length;const count=$('.tm-kanban-count',column),hint=$('.tm-kanban-empty',column);if(count)count.textContent=pdFa(visible);if(hint)hint.hidden=visible>0});
+  const boardEmpty=$('.tm-board-search-empty',content);if(boardEmpty)boardEmpty.hidden=!q||shown>0;
  };
  const renderList=()=>{
   const doc=pdTaskData(),counts={all:doc.tasks.length,open:doc.tasks.filter(t=>t.status==='todo').length,doing:doc.tasks.filter(t=>t.status==='doing').length,done:doc.tasks.filter(t=>t.status==='done').length};
@@ -1498,6 +1600,20 @@ function openTaskManager(){
   content.innerHTML=`<div class="tm-overview"><div class="tm-stat-total"><small>کل تسک‌ها</small><b>${pdFa(counts.all)}</b></div><div class="tm-stat-open"><small>برای انجام</small><b>${pdFa(counts.open)}</b></div><div class="tm-stat-doing"><small>در حال انجام</small><b>${pdFa(counts.doing)}</b></div><div class="tm-stat-done"><small>انجام‌شده</small><b>${pdFa(counts.done)}</b></div></div><div class="tm-progress" role="progressbar" aria-label="پیشرفت تسک‌ها" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><div class="tm-toolbar"><div class="tm-search-wrap" role="search">${ico('search')}<input class="tm-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="جستجوی تسک…" value="${esc(state.query)}" aria-label="جستجوی تسک"><button type="button" class="tm-search-clear" data-tm-search-clear aria-label="پاک کردن جستجو" title="پاک کردن جستجو"${state.query?'':' hidden'}>×</button></div><div class="tm-status-tabs" role="group" aria-label="فیلتر وضعیت تسک‌ها">${statusTabs}</div></div><div class="tm-cats"><div class="tm-cats-head"><span>${ico('folder')} دسته‌بندی‌ها</span><button type="button" class="tm-cats-add" data-tm-add-tab>${ico('plus')} دستهٔ جدید</button></div><div class="tm-cat-list">${catChips}${uncatChip}${catHint}</div></div><div class="tm-task-list">${arr.length?arr.map(t=>taskCard(t,doc)).join('')+`<div class="tm-empty tm-search-empty" hidden>${ico('search')}<b>تسکی با این جستجو پیدا نشد</b><span>عبارت دیگری را امتحان کنید.</span></div>`:`<div class="tm-empty">${ico('task')}<b>${q?'تسکی با این جستجو پیدا نشد':'این فهرست خالی است'}</b><span>${q?'عبارت جستجو را پاک کنید یا فیلتر دیگری را انتخاب کنید.':'کارهای پروژه را اینجا ثبت کنید یا برای مرتب‌کردن آن‌ها یک دسته بسازید.'}</span>${q?`<button type="button" class="btn g" data-tm-clear-search>پاک کردن جستجو</button>`:`<button type="button" class="btn" data-tm-add>${ico('plus')} ایجاد تسک</button>`}</div>`}</div>`;
   filterCards();
  };
+ const renderBoard=()=>{
+  const doc=pdTaskData();
+  if(['open','doing','done'].includes(state.filter))state.filter='all';
+  if(state.filter.startsWith('tab:')&&!doc.tabs.some(t=>t.id===activeTabId()))state.filter='all';
+  if(state.filter==='uncat'&&!doc.tasks.some(t=>!doc.tabs.some(x=>x.id===t.tabId)))state.filter='all';
+  const categories=[`<button type="button" class="tm-board-cat ${state.filter==='all'?'on':''}" data-tm-filter="all" aria-pressed="${state.filter==='all'?'true':'false'}">همه</button>`,...doc.tabs.map(t=>`<button type="button" class="tm-board-cat ${state.filter==='tab:'+t.id?'on':''}" data-tm-filter="tab:${esc(t.id)}" aria-pressed="${state.filter==='tab:'+t.id?'true':'false'}"><i style="--tc:${tabColor(t.id)}"></i>${esc(t.name)}</button>`),...(doc.tasks.some(t=>!doc.tabs.some(x=>x.id===t.tabId))?[`<button type="button" class="tm-board-cat ${state.filter==='uncat'?'on':''}" data-tm-filter="uncat" aria-pressed="${state.filter==='uncat'?'true':'false'}">بدون دسته</button>`]:[])].join('');
+  let arr=[...doc.tasks].sort(pdTaskSort);
+  if(state.filter==='uncat')arr=arr.filter(t=>!doc.tabs.some(x=>x.id===t.tabId));
+  else if(state.filter.startsWith('tab:'))arr=arr.filter(t=>t.tabId===activeTabId());
+  const columns=[['todo','برای انجام','st-todo'],['doing','در حال انجام','st-doing'],['done','انجام‌شده','st-done']];
+  const columnHtml=columns.map(([status,label,cls])=>{const items=arr.filter(t=>t.status===status);return `<section class="tm-kanban-column ${cls}" data-kanban-column="${status}" aria-label="${label}"><header class="tm-kanban-head"><div><i></i><b>${label}</b></div><span class="tm-kanban-count">${pdFa(items.length)}</span></header><div class="tm-kanban-dropzone">${items.length?items.map(t=>taskCard(t,doc,{board:true})).join(''):''}<div class="tm-kanban-empty" ${items.length?'hidden':''}>کارت را اینجا رها کنید</div></div></section>`}).join('');
+  content.innerHTML=`<div class="tm-board-toolbar"><div class="tm-search-wrap" role="search">${ico('search')}<input class="tm-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="جستجو در کارت‌ها…" value="${esc(state.query)}" aria-label="جستجو در کارت‌ها"><button type="button" class="tm-search-clear" data-tm-search-clear aria-label="پاک کردن جستجو" title="پاک کردن جستجو"${state.query?'':' hidden'}>×</button></div><div class="tm-board-cats" aria-label="فیلتر دسته‌بندی‌ها">${categories}</div><small class="tm-board-hint">کارت‌ها را بین ستون‌ها بکشید؛ در موبایل از منوی وضعیت کارت استفاده کنید.</small></div><div class="tm-kanban" aria-label="برد کانبان">${columnHtml}</div><div class="tm-empty tm-board-search-empty" hidden>${ico('search')}<b>کارت منطبقی پیدا نشد</b><span>عبارت جستجو یا فیلتر دسته را تغییر دهید.</span><button type="button" class="btn g" data-tm-clear-search>پاک کردن جستجو</button></div>`;
+  filterCards();
+ };
  const renderCalendar=()=>{
   const doc=pdTaskData(),tasks=doc.tasks,start=new Date(state.month),parts=pdJParts(start),firstDow=(start.getUTCDay()+1)%7,days=[];
   for(let i=0;i<42;i++){
@@ -1512,7 +1628,7 @@ function openTaskManager(){
  };
  const render=()=>{
   w.el.querySelectorAll('[data-tm-view]').forEach(b=>{const on=b.dataset.tmView===state.view;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});
-  if(state.view==='calendar')renderCalendar();else renderList();
+  if(state.view==='calendar')renderCalendar();else if(state.view==='board')renderBoard();else renderList();
  };
  w.render=render;
  w.createTask=seed=>{state.view='list';if(seed?.tabId)state.filter='tab:'+seed.tabId;render();openForm(seed||{},null)};
@@ -1539,8 +1655,17 @@ function openTaskManager(){
   if(b.dataset.taskEdit){openForm({},b.dataset.taskEdit);return}
   if(b.dataset.taskDelete){deleteTask(b.dataset.taskDelete);return}
  });
+ content.addEventListener('dragstart',e=>{
+  const card=e.target.closest('.tm-board-card');if(!card||!e.dataTransfer)return;
+  e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',card.dataset.task||'');card.classList.add('is-dragging');
+ });
+ content.addEventListener('dragend',e=>{e.target.closest('.tm-board-card')?.classList.remove('is-dragging');content.querySelectorAll('.tm-kanban-column.drag-over').forEach(x=>x.classList.remove('drag-over'))});
+ content.addEventListener('dragover',e=>{const column=e.target.closest('[data-kanban-column]');if(!column)return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';column.classList.add('drag-over')});
+ content.addEventListener('dragleave',e=>{const column=e.target.closest('[data-kanban-column]');if(column&&!column.contains(e.relatedTarget))column.classList.remove('drag-over')});
+ content.addEventListener('drop',e=>{const column=e.target.closest('[data-kanban-column]');if(!column)return;e.preventDefault();column.classList.remove('drag-over');const id=e.dataTransfer?.getData('text/plain');if(id)moveTaskStatus(id,column.dataset.kanbanColumn)});
+ content.addEventListener('change',e=>{const select=e.target.closest('[data-board-move]');if(select)moveTaskStatus(select.dataset.boardMove,select.value)});
  main.addEventListener('input',e=>{if(e.target.matches('.tm-search')){state.query=e.target.value;filterCards()}});
- w.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||main.contains(b)||b.closest('.tm-form'))return;if(b.matches('[data-tm-add]')){openForm({});return}if(b.matches('[data-tm-view]')){state.view=b.dataset.tmView;main.scrollTop=0;render()}});
+ w.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||main.contains(b)||b.closest('.tm-form'))return;if(b.matches('[data-tm-add]')){openForm({});return}if(b.matches('[data-tm-view]')){state.view=b.dataset.tmView;if(state.view==='board'&&['open','doing','done'].includes(state.filter))state.filter='all';main.scrollTop=0;render()}});
  render();return w;
 }
 
